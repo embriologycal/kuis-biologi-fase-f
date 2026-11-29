@@ -66,7 +66,7 @@
         .btn-play::after { background-color: #ab47bc; }
         .btn-play:hover { background-color: #e1bee7; box-shadow: 3px 3px 0px #6a1b9a; }
 
-        /* --- DESAIN HALAMAN PILIH PERMAINAN --- */
+        /* --- DESAIN HALAMAN PILIH PERMAINAN (2 TOMBOL) --- */
         .container-pilih { width: 90%; max-width: 600px; display: flex; flex-direction: column; align-items: center; z-index: 1; padding: 20px;}
         .pilih-box {
             border: 5px solid #1b5e20; border-radius: 30px; background-color: rgba(255, 255, 255, 0.95);
@@ -74,25 +74,30 @@
             position: relative; display: flex; flex-direction: column; gap: 20px; 
         }
         .pilih-box::before {
-            content: "🎮 DAFTAR GAME 🎮"; position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+            content: "🚩 PILIH PERMAINAN 🚩"; position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
             background-color: #1b5e20; color: white; padding: 5px 30px; border-radius: 20px;
             font-size: 1.3rem; font-weight: bold; letter-spacing: 2px; white-space: nowrap;
         }
 
-        .game-card {
-            display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 20px 30px;
-            font-family: 'Patrick Hand', cursive; font-size: 2rem; font-weight: bold; background-color: #fff;
-            border: 3px solid #1b5e20; border-radius: 15px; cursor: pointer; text-decoration: none;
-            color: #1b5e20; transition: all 0.2s ease; position: relative; overflow: hidden;
+        /* Tombol Tarik Tambang */
+        .btn-tarik {
+            display: flex; align-items: center; justify-content: center; gap: 20px; width: 100%; padding: 30px;
+            font-family: 'Permanent Marker', cursive; font-size: 2.5rem; background-color: #fff;
+            border: 4px dashed #d32f2f; border-radius: 20px; cursor: pointer; text-decoration: none;
+            color: #d32f2f; transition: all 0.2s ease; position: relative; overflow: hidden;
         }
-        .game-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background-color: #66bb6a; }
-        .game-card:hover { background-color: #e8f5e9; transform: scale(1.02) translateY(-3px); box-shadow: 0px 6px 0px #66bb6a; }
-        .game-card:active { transform: translateY(2px); box-shadow: none; }
+        .btn-tarik:hover { background-color: #ffebee; transform: scale(1.02) translateY(-3px); box-shadow: 0px 8px 0px #d32f2f; border-style: solid; }
+        .btn-tarik:active { transform: translateY(2px); box-shadow: none; }
 
-        /* Gaya Khusus Tarik Tambang agar Tetap Menonjol */
-        .game-card.tt-card { border-color: #d32f2f; color: #d32f2f; }
-        .game-card.tt-card::before { background-color: #ef5350; }
-        .game-card.tt-card:hover { background-color: #ffebee; box-shadow: 0px 6px 0px #ef5350; }
+        /* Tombol Game Lainnya */
+        .btn-game-lain {
+            display: flex; align-items: center; justify-content: center; gap: 15px; width: 100%; padding: 20px;
+            font-family: 'Patrick Hand', cursive; font-size: 1.8rem; font-weight: bold; background-color: #fff;
+            border: 3px solid #6a1b9a; border-radius: 15px; cursor: pointer; text-decoration: none;
+            color: #6a1b9a; transition: all 0.2s ease;
+        }
+        .btn-game-lain:hover { background-color: #f3e5f5; transform: scale(1.02); box-shadow: 0px 5px 0px #6a1b9a; }
+        .btn-game-lain:active { transform: translateY(2px); box-shadow: none; }
 
         .btn-back {
             display: inline-block; margin-top: 15px; padding: 10px 20px; font-size: 1.5rem;
@@ -100,26 +105,38 @@
         }
         .btn-back:hover { border-bottom: 2px solid #1b5e20; color: #f57c00; }
 
-        /* --- POP-UP KREATOR --- */
+        /* --- MODAL GAME LAINNYA --- */
         .modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5);
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.6);
             display: flex; justify-content: center; align-items: center; z-index: 100; opacity: 0; visibility: hidden; transition: all 0.3s ease;
         }
         .modal-overlay.active { opacity: 1; visibility: visible; }
         .modal-content {
-            background-color: #fff; border: 4px solid #1b5e20; border-radius: 10px; padding: 25px;
-            width: 90%; max-width: 400px; text-align: center; box-shadow: 8px 8px 0px #81c784;
+            background-color: #fff; border: 4px solid #6a1b9a; border-radius: 20px; padding: 25px;
+            width: 90%; max-width: 450px; text-align: center; box-shadow: 8px 8px 0px #ab47bc;
             position: relative; transform: translateY(-20px); transition: all 0.3s ease; color: #1a2e1a;
         }
         .close-btn { position: absolute; top: 10px; right: 15px; font-size: 1.5rem; cursor: pointer; color: #1b5e20; font-weight: bold; }
-        .modal-title { font-size: 2rem; color: #1b5e20; margin-bottom: 15px; border-bottom: 2px dashed #81c784; padding-bottom: 10px; }
-        .creator-info { font-size: 1.2rem; margin-bottom: 20px; line-height: 1.5; }
-        .social-links { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
-        .social-item {
-            display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.3rem; color: #1b5e20;
-            text-decoration: none; background-color: #e8f5e9; padding: 10px; border-radius: 5px; border: 2px solid #66bb6a; transition: all 0.2s;
+        .modal-title { font-size: 2rem; color: #6a1b9a; margin-bottom: 10px; font-family: 'Permanent Marker', cursive;}
+        
+        /* Keterangan Pengembangan */
+        .dev-note {
+            background-color: #fff3e0; border: 2px dashed #f57c00; border-radius: 10px;
+            padding: 10px; font-size: 1rem; color: #e65100; margin-bottom: 20px; font-weight: bold;
         }
-        .social-item:hover { background-color: #c8e6c9; }
+
+        /* Kartu Game di Dalam Modal */
+        .game-card-modal {
+            display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 15px 20px;
+            font-family: 'Patrick Hand', cursive; font-size: 1.5rem; font-weight: bold; background-color: #fff;
+            border: 3px solid #1b5e20; border-radius: 10px; cursor: pointer; text-decoration: none;
+            color: #1b5e20; transition: all 0.2s ease; margin-bottom: 10px; position: relative;
+        }
+        .game-card-modal:hover { background-color: #e8f5e9; transform: translateX(5px); }
+        
+        /* Tombol khusus Family 100 */
+        .game-card-modal.family-card { border-color: #1976d2; color: #1976d2; }
+        .game-card-modal.family-card:hover { background-color: #e3f2fd; }
     </style>
 </head>
 <body>
@@ -150,28 +167,48 @@
         </div>
     </div>
 
-    <!-- ================= HALAMAN 2: PILIH PERMAINAN ================= -->
+    <!-- ================= HALAMAN 2: PILIH PERMAINAN (2 TOMBOL) ================= -->
     <div class="page-section" id="page-pilih">
         <div class="container-pilih">
             <div class="pilih-box">
                 
-                <!-- Tarik Tambang (Ukuran Tombol Standar) -->
-                <button class="game-card tt-card" onclick="window.location.href='tarik-tambang.html'">
-                    <span>🪢 TARIK TAMBANG</span> <span>▶</span>
+                <!-- Tombol Tarik Tambang -->
+                <button class="btn-tarik" onclick="window.location.href='tarik-tambang.html'">
+                    <span>🪢</span> TARIK TAMBANG <span>🪢</span>
                 </button>
-                
-                <!-- Family 100 -->
-                <button class="game-card" onclick="window.location.href='family-100.html'">
-                    <span>💯 FAMILY 100</span> <span>▶</span>
-                </button>
-                
-                <!-- Game Lain -->
-                <button class="game-card" onclick="alert('Segera hadir!')">
-                    <span>🖼️ KUIS TEBAK GAMBAR</span> <span>▶</span>
+
+                <!-- Tombol Game Lainnya (Membuka Modal) -->
+                <button class="btn-game-lain" onclick="openOtherGames()">
+                    🎮 GAME LAINNYA
                 </button>
 
             </div>
             <button class="btn-back" onclick="switchPage('page-main')">⬅ Kembali ke Menu</button>
+        </div>
+    </div>
+
+    <!-- ================= MODAL GAME LAINNYA ================= -->
+    <div class="modal-overlay" id="modal-game-lain">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeOtherGames()">&times;</span>
+            <h2 class="modal-title">🎮 Pilih Game Lainnya</h2>
+            
+            <div class="dev-note">
+                ⚠️ Game-game di bawah ini masih dalam tahap pengembangan.
+            </div>
+
+            <!-- Family 100 -->
+            <button class="game-card-modal family-card" onclick="window.location.href='family-100.html'">
+                <span>FAMILY 100</span> <span>💯</span>
+            </button>
+
+            <!-- Game Lain (Dummy) -->
+            <button class="game-card-modal" onclick="alert('Segera hadir!')">
+                <span>KUIS TEBAK GAMBAR</span> <span>🖼️</span>
+            </button>
+            <button class="game-card-modal" onclick="alert('Segera hadir!')">
+                <span>ULAR TANGGA KUIS</span> <span>🎲</span>
+            </button>
         </div>
     </div>
 
@@ -198,6 +235,29 @@
             document.getElementById(pageId).classList.add('active');
         }
 
+        // Logika Buka/Tutup Modal Game Lainnya
+        function openOtherGames() {
+            document.getElementById('modal-game-lain').classList.add('active');
+        }
+        function closeOtherGames() {
+            document.getElementById('modal-game-lain').classList.remove('active');
+        }
+
+        // Logika Buka/Tutup Kreator
+        const creatorModal = document.getElementById('creator-modal');
+        document.getElementById('open-creator').addEventListener('click', (e) => { 
+            e.stopPropagation(); 
+            creatorModal.classList.add('active'); 
+        });
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+        
+        window.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal-overlay')) {
+                e.target.classList.remove('active');
+            }
+        });
+
+        // Musik
         const muteBtn = document.getElementById('mute-btn');
         const bgMusic = document.getElementById('bg-music');
         
@@ -210,18 +270,6 @@
             e.stopPropagation(); 
             bgMusic.muted = !bgMusic.muted;
             muteBtn.innerText = bgMusic.muted ? '🔇' : '🔊';
-        });
-
-        const creatorModal = document.getElementById('creator-modal');
-        document.getElementById('open-creator').addEventListener('click', (e) => { 
-            e.stopPropagation(); 
-            creatorModal.classList.add('active'); 
-        });
-        document.querySelector('#creator-modal .close-btn').addEventListener('click', () => {
-            creatorModal.classList.remove('active');
-        });
-        creatorModal.addEventListener('click', (e) => { 
-            if (e.target === creatorModal) creatorModal.classList.remove('active'); 
         });
     </script>
 </body>
