@@ -79,10 +79,7 @@
             font-size: 1.3rem; font-weight: bold; letter-spacing: 2px; white-space: nowrap;
         }
 
-        /* Game Utama (Tarik Tambang) */
-        .game-utama-section {
-            display: flex; flex-direction: column; align-items: center; gap: 10px;
-        }
+        .game-utama-section { display: flex; flex-direction: column; align-items: center; gap: 10px; }
         .label-utama {
             font-size: 1.2rem; font-weight: bold; color: #d32f2f; letter-spacing: 2px;
             background-color: #ffebee; padding: 5px 20px; border-radius: 10px; border: 2px solid #d32f2f;
@@ -96,14 +93,8 @@
         .btn-tarik:hover { background-color: #ffebee; transform: scale(1.02) translateY(-3px); box-shadow: 0px 8px 0px #d32f2f; border-style: solid; }
         .btn-tarik:active { transform: translateY(2px); box-shadow: none; }
 
-        /* Game Lainnya */
-        .game-lain-section {
-            border-top: 3px dashed #ccc; padding-top: 20px;
-            display: flex; flex-direction: column; gap: 15px;
-        }
-        .label-lain {
-            font-size: 1.2rem; font-weight: bold; color: #6a1b9a; letter-spacing: 1px; text-align: center;
-        }
+        .game-lain-section { border-top: 3px dashed #ccc; padding-top: 20px; display: flex; flex-direction: column; gap: 15px; }
+        .label-lain { font-size: 1.2rem; font-weight: bold; color: #6a1b9a; letter-spacing: 1px; text-align: center; }
         .btn-lain {
             display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 20px 30px;
             font-family: 'Patrick Hand', cursive; font-size: 1.8rem; font-weight: bold; background-color: #fff;
@@ -130,7 +121,6 @@
             width: 90%; max-width: 400px; text-align: center; box-shadow: 8px 8px 0px #81c784;
             position: relative; transform: translateY(-20px); transition: all 0.3s ease; color: #1a2e1a;
         }
-        .modal-overlay.active .modal-content { transform: translateY(0); }
         .close-btn { position: absolute; top: 10px; right: 15px; font-size: 1.5rem; cursor: pointer; color: #1b5e20; font-weight: bold; }
         .modal-title { font-size: 2rem; color: #1b5e20; margin-bottom: 15px; border-bottom: 2px dashed #81c784; padding-bottom: 10px; }
         .creator-info { font-size: 1.2rem; margin-bottom: 20px; line-height: 1.5; }
@@ -148,7 +138,6 @@
         <div class="floating-element el-3">C</div><div class="floating-element el-4">G</div>
     </div>
 
-    <!-- Audio Lagu Utama -->
     <audio id="bg-music" loop><source src="lagu.mp3" type="audio/mpeg"></audio>
 
     <div class="top-controls">
@@ -164,7 +153,8 @@
             </div>
             <p class="subtitle">FASE F - GENETIKA</p>
             <div class="menu-box">
-                <a href="#" class="btn-menu">CARA MAIN</a>
+                <!-- Teks sudah diubah menjadi CARA BERMAIN -->
+                <a href="#" class="btn-menu">CARA BERMAIN</a>
                 <a href="#" class="btn-menu">CP / TP</a>
                 <button class="btn-menu btn-play" onclick="switchPage('page-pilih')">PILIH PERMAINAN</button>
             </div>
@@ -176,7 +166,6 @@
         <div class="container-pilih">
             <div class="pilih-box">
                 
-                <!-- GAME UTAMA: TARIK TAMBANG -->
                 <div class="game-utama-section">
                     <div class="label-utama">⭐ GAME UTAMA ⭐</div>
                     <button class="btn-tarik" onclick="window.location.href='tarik-tambang.html'">
@@ -184,15 +173,11 @@
                     </button>
                 </div>
 
-                <!-- GAME LAINNYA -->
                 <div class="game-lain-section">
                     <div class="label-lain">--- Game Lainnya ---</div>
-                    
                     <button class="btn-lain" onclick="window.location.href='family-100.html'">
                         <span>FAMILY 100</span> <span>💯</span>
                     </button>
-                    
-                    <!-- Game Lain Bisa Ditambahkan di sini -->
                     <button class="btn-lain" onclick="alert('Segera hadir!')">
                         <span>KUIS TEBAK GAMBAR</span> <span>🖼️</span>
                     </button>
@@ -203,7 +188,6 @@
         </div>
     </div>
 
-    <!-- Pop-up Kreator -->
     <div class="modal-overlay" id="creator-modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('creator-modal')">&times;</span>
@@ -220,18 +204,15 @@
     </div>
 
     <script>
-        // --- 1. Logika Pindah Halaman ---
         function switchPage(pageId) {
             const pages = document.querySelectorAll('.page-section');
             pages.forEach(page => page.classList.remove('active'));
             document.getElementById(pageId).classList.add('active');
         }
 
-        // --- 2. Logika Musik & Mute ---
         const muteBtn = document.getElementById('mute-btn');
         const bgMusic = document.getElementById('bg-music');
         
-        // Putar lagu saat pertama kali layar diklik
         document.body.addEventListener('click', function playMusic() {
             if(bgMusic.paused) bgMusic.play().catch(e => console.log("Menunggu interaksi user."));
             document.body.removeEventListener('click', playMusic);
@@ -243,7 +224,6 @@
             muteBtn.innerText = bgMusic.muted ? '🔇' : '🔊';
         });
 
-        // --- 3. Logika Kreator ---
         const creatorModal = document.getElementById('creator-modal');
         document.getElementById('open-creator').addEventListener('click', (e) => { 
             e.stopPropagation(); 
