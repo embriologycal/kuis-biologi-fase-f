@@ -118,6 +118,28 @@
             color: #1b5e20; text-decoration: none; font-weight: bold; border-bottom: 2px solid transparent; transition: all 0.2s; cursor: pointer; background: none; border: none;
         }
         .btn-back:hover { border-bottom: 2px solid #1b5e20; color: #f57c00; }
+
+        /* --- POP-UP KREATOR --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5);
+            display: flex; justify-content: center; align-items: center; z-index: 100; opacity: 0; visibility: hidden; transition: all 0.3s ease;
+        }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-content {
+            background-color: #fff; border: 4px solid #1b5e20; border-radius: 10px; padding: 25px;
+            width: 90%; max-width: 400px; text-align: center; box-shadow: 8px 8px 0px #81c784;
+            position: relative; transform: translateY(-20px); transition: all 0.3s ease; color: #1a2e1a;
+        }
+        .modal-overlay.active .modal-content { transform: translateY(0); }
+        .close-btn { position: absolute; top: 10px; right: 15px; font-size: 1.5rem; cursor: pointer; color: #1b5e20; font-weight: bold; }
+        .modal-title { font-size: 2rem; color: #1b5e20; margin-bottom: 15px; border-bottom: 2px dashed #81c784; padding-bottom: 10px; }
+        .creator-info { font-size: 1.2rem; margin-bottom: 20px; line-height: 1.5; }
+        .social-links { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
+        .social-item {
+            display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.3rem; color: #1b5e20;
+            text-decoration: none; background-color: #e8f5e9; padding: 10px; border-radius: 5px; border: 2px solid #66bb6a; transition: all 0.2s;
+        }
+        .social-item:hover { background-color: #c8e6c9; }
     </style>
 </head>
 <body>
@@ -126,8 +148,12 @@
         <div class="floating-element el-3">C</div><div class="floating-element el-4">G</div>
     </div>
 
+    <!-- Audio Lagu Utama -->
+    <audio id="bg-music" loop><source src="lagu.mp3" type="audio/mpeg"></audio>
+
     <div class="top-controls">
         <button class="icon-btn" id="open-creator">👥</button>
+        <button class="icon-btn" id="mute-btn">🔊</button>
     </div>
 
     <!-- ================= HALAMAN 1: MENU UTAMA ================= -->
@@ -166,7 +192,7 @@
                         <span>FAMILY 100</span> <span>💯</span>
                     </button>
                     
-                    <!-- Nanti kamu bisa menambahkan game lain di sini -->
+                    <!-- Game Lain Bisa Ditambahkan di sini -->
                     <button class="btn-lain" onclick="alert('Segera hadir!')">
                         <span>KUIS TEBAK GAMBAR</span> <span>🖼️</span>
                     </button>
@@ -177,12 +203,58 @@
         </div>
     </div>
 
+    <!-- Pop-up Kreator -->
+    <div class="modal-overlay" id="creator-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('creator-modal')">&times;</span>
+            <h2 class="modal-title">Tentang Kreator</h2>
+            <div class="creator-info">
+                <p><b>Naztarbaja</b></p>
+                <p style="font-size: 1rem; color: #666; margin-top: 5px;">(Deskripsi kelompok di sini)</p>
+            </div>
+            <div class="social-links">
+                <a href="#" class="social-item"><span class="social-icon">📸</span> @.naztarbaja</a>
+                <a href="#" class="social-item"><span class="social-icon">🎵</span> @.naztarbaja</a>
+            </div>
+        </div>
+    </div>
+
     <script>
+        // --- 1. Logika Pindah Halaman ---
         function switchPage(pageId) {
             const pages = document.querySelectorAll('.page-section');
             pages.forEach(page => page.classList.remove('active'));
             document.getElementById(pageId).classList.add('active');
         }
+
+        // --- 2. Logika Musik & Mute ---
+        const muteBtn = document.getElementById('mute-btn');
+        const bgMusic = document.getElementById('bg-music');
+        
+        // Putar lagu saat pertama kali layar diklik
+        document.body.addEventListener('click', function playMusic() {
+            if(bgMusic.paused) bgMusic.play().catch(e => console.log("Menunggu interaksi user."));
+            document.body.removeEventListener('click', playMusic);
+        });
+
+        muteBtn.addEventListener('click', (e) => {
+            e.stopPropagation(); 
+            bgMusic.muted = !bgMusic.muted;
+            muteBtn.innerText = bgMusic.muted ? '🔇' : '🔊';
+        });
+
+        // --- 3. Logika Kreator ---
+        const creatorModal = document.getElementById('creator-modal');
+        document.getElementById('open-creator').addEventListener('click', (e) => { 
+            e.stopPropagation(); 
+            creatorModal.classList.add('active'); 
+        });
+        document.querySelector('#creator-modal .close-btn').addEventListener('click', () => {
+            creatorModal.classList.remove('active');
+        });
+        creatorModal.addEventListener('click', (e) => { 
+            if (e.target === creatorModal) creatorModal.classList.remove('active'); 
+        });
     </script>
 </body>
 </html>
