@@ -437,9 +437,9 @@
             else btnElement.classList.add('wrong');
             setTimeout(() => { btnElement.classList.remove('correct', 'wrong'); }, 500);
 
-            // --- CEK JIKA SOAL HABIS ---
-            if (indexSoalA >= soalTimA.length || indexSoalB >= soalTimB.length) {
-                // Hentikan permainan jika salah satu tim sudah kehabisan soal
+            // --- CEK JIKA KEDUA TIM SUDAH KEHABISAN SOAL ---
+            // Jika indexSoalA DAN indexSoalB sudah melewati batas, permainan berakhir
+            if (indexSoalA >= soalTimA.length && indexSoalB >= soalTimB.length) {
                 checkWinnerByTime(); 
                 return;
             }
@@ -452,8 +452,8 @@
         }
 
         function checkWinnerByTime() {
-            if (scoreA > scoreB) declareWinner('a', 'Waktu Habis / Soal Habis! Poin Terbanyak.');
-            else if (scoreB > scoreA) declareWinner('b', 'Waktu Habis / Soal Habis! Poin Terbanyak.');
+            if (scoreA > scoreB) declareWinner('a', 'Soal Habis / Waktu Habis! Poin Terbanyak.');
+            else if (scoreB > scoreA) declareWinner('b', 'Soal Habis / Waktu Habis! Poin Terbanyak.');
             else showWinnerModal("SERI!", "Tidak ada yang menang.");
         }
 
