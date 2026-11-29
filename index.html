@@ -67,42 +67,32 @@
         .btn-play:hover { background-color: #e1bee7; box-shadow: 3px 3px 0px #6a1b9a; }
 
         /* --- DESAIN HALAMAN PILIH PERMAINAN --- */
-        .container-pilih { width: 90%; max-width: 800px; display: flex; flex-direction: column; align-items: center; z-index: 1; padding: 20px;}
+        .container-pilih { width: 90%; max-width: 600px; display: flex; flex-direction: column; align-items: center; z-index: 1; padding: 20px;}
         .pilih-box {
             border: 5px solid #1b5e20; border-radius: 30px; background-color: rgba(255, 255, 255, 0.95);
             padding: 50px 30px 30px 30px; width: 100%; box-shadow: 10px 10px 0px #81c784;
-            position: relative; display: flex; flex-direction: column; gap: 30px; 
+            position: relative; display: flex; flex-direction: column; gap: 20px; 
         }
         .pilih-box::before {
-            content: "🚩 PILIH PERMAINAN 🚩"; position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+            content: "🎮 DAFTAR GAME 🎮"; position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
             background-color: #1b5e20; color: white; padding: 5px 30px; border-radius: 20px;
             font-size: 1.3rem; font-weight: bold; letter-spacing: 2px; white-space: nowrap;
         }
 
-        .game-utama-section { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-        .label-utama {
-            font-size: 1.2rem; font-weight: bold; color: #d32f2f; letter-spacing: 2px;
-            background-color: #ffebee; padding: 5px 20px; border-radius: 10px; border: 2px solid #d32f2f;
-        }
-        .btn-tarik {
-            display: flex; align-items: center; justify-content: center; gap: 20px; width: 100%; padding: 30px;
-            font-family: 'Permanent Marker', cursive; font-size: 2.5rem; background-color: #fff;
-            border: 4px dashed #d32f2f; border-radius: 20px; cursor: pointer; text-decoration: none;
-            color: #d32f2f; transition: all 0.2s ease; position: relative; overflow: hidden;
-        }
-        .btn-tarik:hover { background-color: #ffebee; transform: scale(1.02) translateY(-3px); box-shadow: 0px 8px 0px #d32f2f; border-style: solid; }
-        .btn-tarik:active { transform: translateY(2px); box-shadow: none; }
-
-        .game-lain-section { border-top: 3px dashed #ccc; padding-top: 20px; display: flex; flex-direction: column; gap: 15px; }
-        .label-lain { font-size: 1.2rem; font-weight: bold; color: #6a1b9a; letter-spacing: 1px; text-align: center; }
-        .btn-lain {
+        .game-card {
             display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 20px 30px;
-            font-family: 'Patrick Hand', cursive; font-size: 1.8rem; font-weight: bold; background-color: #fff;
-            border: 3px solid #6a1b9a; border-radius: 15px; cursor: pointer; text-decoration: none;
-            color: #6a1b9a; transition: all 0.2s ease;
+            font-family: 'Patrick Hand', cursive; font-size: 2rem; font-weight: bold; background-color: #fff;
+            border: 3px solid #1b5e20; border-radius: 15px; cursor: pointer; text-decoration: none;
+            color: #1b5e20; transition: all 0.2s ease; position: relative; overflow: hidden;
         }
-        .btn-lain:hover { background-color: #f3e5f5; transform: scale(1.02); box-shadow: 0px 4px 0px #6a1b9a; }
-        .btn-lain:active { transform: translateY(2px); box-shadow: none; }
+        .game-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background-color: #66bb6a; }
+        .game-card:hover { background-color: #e8f5e9; transform: scale(1.02) translateY(-3px); box-shadow: 0px 6px 0px #66bb6a; }
+        .game-card:active { transform: translateY(2px); box-shadow: none; }
+
+        /* Gaya Khusus Tarik Tambang agar Tetap Menonjol */
+        .game-card.tt-card { border-color: #d32f2f; color: #d32f2f; }
+        .game-card.tt-card::before { background-color: #ef5350; }
+        .game-card.tt-card:hover { background-color: #ffebee; box-shadow: 0px 6px 0px #ef5350; }
 
         .btn-back {
             display: inline-block; margin-top: 15px; padding: 10px 20px; font-size: 1.5rem;
@@ -153,7 +143,6 @@
             </div>
             <p class="subtitle">FASE F - GENETIKA</p>
             <div class="menu-box">
-                <!-- Teks sudah diubah menjadi CARA BERMAIN -->
                 <a href="#" class="btn-menu">CARA BERMAIN</a>
                 <a href="#" class="btn-menu">CP / TP</a>
                 <button class="btn-menu btn-play" onclick="switchPage('page-pilih')">PILIH PERMAINAN</button>
@@ -166,28 +155,27 @@
         <div class="container-pilih">
             <div class="pilih-box">
                 
-                <div class="game-utama-section">
-                    <div class="label-utama">⭐ GAME UTAMA ⭐</div>
-                    <button class="btn-tarik" onclick="window.location.href='tarik-tambang.html'">
-                        <span>🪢</span> TARIK TAMBANG <span>🪢</span>
-                    </button>
-                </div>
-
-                <div class="game-lain-section">
-                    <div class="label-lain">--- Game Lainnya ---</div>
-                    <button class="btn-lain" onclick="window.location.href='family-100.html'">
-                        <span>FAMILY 100</span> <span>💯</span>
-                    </button>
-                    <button class="btn-lain" onclick="alert('Segera hadir!')">
-                        <span>KUIS TEBAK GAMBAR</span> <span>🖼️</span>
-                    </button>
-                </div>
+                <!-- Tarik Tambang (Ukuran Tombol Standar) -->
+                <button class="game-card tt-card" onclick="window.location.href='tarik-tambang.html'">
+                    <span>🪢 TARIK TAMBANG</span> <span>▶</span>
+                </button>
+                
+                <!-- Family 100 -->
+                <button class="game-card" onclick="window.location.href='family-100.html'">
+                    <span>💯 FAMILY 100</span> <span>▶</span>
+                </button>
+                
+                <!-- Game Lain -->
+                <button class="game-card" onclick="alert('Segera hadir!')">
+                    <span>🖼️ KUIS TEBAK GAMBAR</span> <span>▶</span>
+                </button>
 
             </div>
             <button class="btn-back" onclick="switchPage('page-main')">⬅ Kembali ke Menu</button>
         </div>
     </div>
 
+    <!-- Pop-up Kreator -->
     <div class="modal-overlay" id="creator-modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('creator-modal')">&times;</span>
