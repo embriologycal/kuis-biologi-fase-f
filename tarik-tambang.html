@@ -405,7 +405,7 @@
 
         function answerTT(optionIndex, team, btnElement) {
             let soalSekarang = (team === 'a') ? soalTimA[indexSoalA] : soalTimB[indexSoalB];
-            if(!soalSekarang) return;
+            if(!soalSekarang) return; // Jika soal habis, tombol tidak berfungsi
 
             const isCorrect = (optionIndex === soalSekarang.jawaban);
 
@@ -436,6 +436,13 @@
             if(isCorrect) btnElement.classList.add('correct');
             else btnElement.classList.add('wrong');
             setTimeout(() => { btnElement.classList.remove('correct', 'wrong'); }, 500);
+
+            // --- CEK JIKA SOAL HABIS ---
+            if (indexSoalA >= soalTimA.length || indexSoalB >= soalTimB.length) {
+                // Hentikan permainan jika salah satu tim sudah kehabisan soal
+                checkWinnerByTime(); 
+                return;
+            }
         }
 
         function updateRopeVisual() {
@@ -445,8 +452,8 @@
         }
 
         function checkWinnerByTime() {
-            if (scoreA > scoreB) declareWinner('a', 'Waktu Habis! Poin Terbanyak.');
-            else if (scoreB > scoreA) declareWinner('b', 'Waktu Habis! Poin Terbanyak.');
+            if (scoreA > scoreB) declareWinner('a', 'Waktu Habis / Soal Habis! Poin Terbanyak.');
+            else if (scoreB > scoreA) declareWinner('b', 'Waktu Habis / Soal Habis! Poin Terbanyak.');
             else showWinnerModal("SERI!", "Tidak ada yang menang.");
         }
 
