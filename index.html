@@ -40,7 +40,7 @@
         .page-section.active { display: flex; animation: fadeIn 0.5s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
 
-        /* --- DESAIN MENU UTAMA & PILIH PERMAINAN --- */
+        /* --- DESAIN MENU UTAMA --- */
         .container-main { width: 90%; max-width: 600px; display: flex; flex-direction: column; align-items: center; z-index: 1; padding: 20px;}
         .title-wrapper { display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 5px; width: 100%; }
         .dna-icon { font-size: 3.5rem; animation: spin-pulse 4s infinite linear; }
@@ -50,7 +50,7 @@
 
         .menu-box {
             border: 4px solid #1b5e20; width: 100%; padding: 30px 20px;
-            display: flex; flex-direction: column; gap: 20px; border-radius: 8px;
+            display: flex; flex-direction: column; gap: 15px; border-radius: 8px;
             background-color: rgba(255, 255, 255, 0.95); box-shadow: 6px 6px 0px #81c784; position: relative;
         }
         .btn-menu {
@@ -61,207 +61,63 @@
         .btn-menu:hover { background-color: #e8f5e9; transform: translateY(-2px); box-shadow: 3px 3px 0px #1b5e20; }
         .btn-menu:active { transform: translateY(2px); box-shadow: none; }
         .btn-menu::after { content: ""; position: absolute; top: 0; left: 0; width: 5px; height: 100%; background-color: #66bb6a; }
+        
         .btn-play { border-color: #6a1b9a; color: #6a1b9a; font-size: 2.5rem; padding: 20px 15px; background-color: #f3e5f5; }
         .btn-play::after { background-color: #ab47bc; }
         .btn-play:hover { background-color: #e1bee7; box-shadow: 3px 3px 0px #6a1b9a; }
 
-        .container-arena { width: 90%; max-width: 700px; display: flex; flex-direction: column; align-items: center; z-index: 1; padding: 20px;}
-        .arena-box {
+        /* --- DESAIN HALAMAN PILIH PERMAINAN --- */
+        .container-pilih { width: 90%; max-width: 800px; display: flex; flex-direction: column; align-items: center; z-index: 1; padding: 20px;}
+        .pilih-box {
             border: 5px solid #1b5e20; border-radius: 30px; background-color: rgba(255, 255, 255, 0.95);
-            padding: 50px 30px 30px 30px; width: 100%; box-shadow: 10px 10px 0px #f57c00;
-            position: relative; display: flex; flex-direction: column; gap: 20px; 
+            padding: 50px 30px 30px 30px; width: 100%; box-shadow: 10px 10px 0px #81c784;
+            position: relative; display: flex; flex-direction: column; gap: 30px; 
         }
-        .arena-box::before {
+        .pilih-box::before {
             content: "🚩 PILIH PERMAINAN 🚩"; position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
-            background-color: #f57c00; color: white; padding: 5px 30px; border-radius: 20px;
+            background-color: #1b5e20; color: white; padding: 5px 30px; border-radius: 20px;
             font-size: 1.3rem; font-weight: bold; letter-spacing: 2px; white-space: nowrap;
         }
-        .game-row { display: flex; align-items: stretch; gap: 15px; width: 100%; }
-        .btn-lomba {
-            display: flex; align-items: center; justify-content: space-between; flex: 1; padding: 20px 30px;
-            font-family: 'Patrick Hand', cursive; font-size: 2.2rem; font-weight: bold; background-color: #fff;
-            border: 3px dashed #1b5e20; border-radius: 15px; cursor: pointer; text-decoration: none;
-            color: #1b5e20; transition: all 0.2s ease; position: relative; overflow: hidden;
+
+        /* Game Utama (Tarik Tambang) */
+        .game-utama-section {
+            display: flex; flex-direction: column; align-items: center; gap: 10px;
         }
-        .btn-lomba::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background-color: #f57c00; }
-        .btn-lomba:hover { background-color: #fff8e1; transform: scale(1.02) translateY(-3px); box-shadow: 0px 6px 0px #f57c00; border-style: solid; }
-        .btn-lomba:active { transform: translateY(2px); box-shadow: none; }
-        .btn-icon { font-size: 2.5rem; }
-        .btn-info {
-            width: 70px; background-color: #fff; border: 3px solid #f57c00; border-radius: 15px;
-            font-size: 2rem; color: #f57c00; cursor: pointer; display: flex; justify-content: center; align-items: center;
-            transition: all 0.2s ease; box-shadow: 0 4px 0 #e65100;
+        .label-utama {
+            font-size: 1.2rem; font-weight: bold; color: #d32f2f; letter-spacing: 2px;
+            background-color: #ffebee; padding: 5px 20px; border-radius: 10px; border: 2px solid #d32f2f;
         }
-        .btn-info:hover { background-color: #fff3e0; transform: translateY(-2px); box-shadow: 0 6px 0 #e65100; }
-        .btn-info:active { transform: translateY(3px); box-shadow: none; }
+        .btn-tarik {
+            display: flex; align-items: center; justify-content: center; gap: 20px; width: 100%; padding: 30px;
+            font-family: 'Permanent Marker', cursive; font-size: 2.5rem; background-color: #fff;
+            border: 4px dashed #d32f2f; border-radius: 20px; cursor: pointer; text-decoration: none;
+            color: #d32f2f; transition: all 0.2s ease; position: relative; overflow: hidden;
+        }
+        .btn-tarik:hover { background-color: #ffebee; transform: scale(1.02) translateY(-3px); box-shadow: 0px 8px 0px #d32f2f; border-style: solid; }
+        .btn-tarik:active { transform: translateY(2px); box-shadow: none; }
+
+        /* Game Lainnya */
+        .game-lain-section {
+            border-top: 3px dashed #ccc; padding-top: 20px;
+            display: flex; flex-direction: column; gap: 15px;
+        }
+        .label-lain {
+            font-size: 1.2rem; font-weight: bold; color: #6a1b9a; letter-spacing: 1px; text-align: center;
+        }
+        .btn-lain {
+            display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 20px 30px;
+            font-family: 'Patrick Hand', cursive; font-size: 1.8rem; font-weight: bold; background-color: #fff;
+            border: 3px solid #6a1b9a; border-radius: 15px; cursor: pointer; text-decoration: none;
+            color: #6a1b9a; transition: all 0.2s ease;
+        }
+        .btn-lain:hover { background-color: #f3e5f5; transform: scale(1.02); box-shadow: 0px 4px 0px #6a1b9a; }
+        .btn-lain:active { transform: translateY(2px); box-shadow: none; }
+
         .btn-back {
             display: inline-block; margin-top: 15px; padding: 10px 20px; font-size: 1.5rem;
             color: #1b5e20; text-decoration: none; font-weight: bold; border-bottom: 2px solid transparent; transition: all 0.2s; cursor: pointer; background: none; border: none;
         }
         .btn-back:hover { border-bottom: 2px solid #1b5e20; color: #f57c00; }
-
-        /* --- SETUP TARIK TAMBANG --- */
-        .setup-box {
-            background-color: white; border: 4px solid #1b5e20; border-radius: 20px;
-            padding: 30px; width: 90%; max-width: 500px; box-shadow: 8px 8px 0px #81c784;
-            display: flex; flex-direction: column; gap: 20px; z-index: 1;
-        }
-        .input-group { display: flex; flex-direction: column; gap: 5px; }
-        .input-group label { font-size: 1.2rem; font-weight: bold; }
-        .input-group input { padding: 10px; font-family: 'Patrick Hand', cursive; font-size: 1.3rem; border: 2px solid #81c784; border-radius: 8px; outline: none; }
-        .input-group input:focus { border-color: #1b5e20; }
-        .timer-options { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 5px;}
-        .timer-btn { padding: 8px 15px; font-family: 'Patrick Hand', cursive; font-size: 1.2rem; background-color: #fff; border: 2px solid #81c784; border-radius: 8px; cursor: pointer; transition: all 0.2s; }
-        .timer-btn.selected { background-color: #1b5e20; color: white; border-color: #1b5e20; }
-        .btn-start {
-            background-color: #f57c00; color: white; font-family: 'Patrick Hand', cursive; font-size: 1.8rem; font-weight: bold;
-            padding: 15px; border: none; border-radius: 10px; cursor: pointer; transition: all 0.2s;
-            box-shadow: 0 4px 0 #e65100; margin-top: 10px;
-        }
-        .btn-start:hover { background-color: #fb8c00; transform: translateY(-2px); box-shadow: 0 6px 0 #e65100; }
-        .btn-start:active { transform: translateY(4px); box-shadow: none; }
-
-        /* ================= DESAIN GAME TARIK TAMBANG ================= */
-        .game-container-tt {
-            width: 95%; max-width: 1200px; height: 95vh; display: flex; flex-direction: column; z-index: 1; position: relative;
-        }
-
-        /* Timer di Atas */
-        .timer-display {
-            position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
-            font-family: 'Permanent Marker', cursive; font-size: 3rem; color: #d32f2f;
-            background-color: rgba(255, 255, 255, 0.95); padding: 5px 30px; border-radius: 20px;
-            border: 3px solid #d32f2f; box-shadow: 0 4px 0 #b71c1c; z-index: 20;
-        }
-
-        /* Area Tarik Tambang */
-        .tug-of-war-area {
-            width: 100%; height: 220px; display: flex; flex-direction: column; justify-content: flex-end;
-            position: relative; border: 4px solid #006064; border-radius: 20px;
-            background-color: #e0f7fa; margin-top: 50px; margin-bottom: 20px; overflow: hidden;
-        }
-
-        /* Garis Tengah Arena */
-        .center-line {
-            position: absolute; top: 0; bottom: 0; left: 50%; width: 4px;
-            background-color: rgba(0,0,0,0.2); border-right: 2px dashed #333; transform: translateX(-50%); z-index: 1;
-        }
-
-        /* ================= TALI DNA SVG ================= */
-        .rope-container {
-            position: absolute; bottom: 45px; /* Posisi Tali */
-            left: 0; width: 100%; height: 60px;
-            display: flex; align-items: center; justify-content: center;
-            z-index: 2; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        
-        .svg-rope {
-            width: 100%; height: 100%;
-            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3));
-        }
-
-        /* Simpul/Tengah Tali (Kuning) */
-        .dna-knot {
-            position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-            width: 18px; height: 45px; background-color: #ffeb3b;
-            border: 3px solid #f57f17; border-radius: 8px; z-index: 5;
-            box-shadow: 0 0 10px rgba(0,0,0,0.4);
-        }
-
-        /* Visual Tim (Karakter & Nama) */
-        .team-wrapper {
-            position: absolute; bottom: 50px; /* Emoji Sejajar dengan Tali */
-            width: 50%; display: flex; flex-direction: column;
-            align-items: center; justify-content: center; z-index: 10; 
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        .team-a-wrapper { left: 0; padding-right: 25%; } 
-        .team-b-wrapper { right: 0; padding-left: 25%; } 
-
-        /* Nama Tim */
-        .team-name-badge {
-            font-size: 1.1rem; font-weight: bold; padding: 4px 15px; border-radius: 10px;
-            color: white; margin-bottom: 0px; z-index: 4; white-space: nowrap;
-            box-shadow: 0 2px 0 rgba(0,0,0,0.3);
-        }
-        .team-a-badge { background-color: #d32f2f; }
-        .team-b-badge { background-color: #1976d2; }
-
-        /* Karakter Emoji */
-        .practitioners { 
-            font-size: 4rem; display: flex; gap: 0px; 
-            animation: wiggle 1.5s infinite alternate; 
-            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3)); 
-        }
-        .practitioners span { margin: 0 -8px; }
-        @keyframes wiggle { 0% { transform: rotate(-3deg); } 100% { transform: rotate(3deg); } }
-
-        /* ================= SOAL & JAWABAN ================= */
-        .quiz-area {
-            display: flex; width: 100%; justify-content: space-between; padding: 0 10px; gap: 20px; z-index: 5;
-        }
-        .quiz-column { display: flex; flex-direction: column; width: 48%; gap: 10px; }
-
-        .question-box {
-            background-color: white; border: 3px solid #333; border-radius: 15px;
-            padding: 15px; font-size: 1.3rem; font-weight: bold; text-align: center;
-            box-shadow: 0 4px 0 #999; min-height: 80px; display: flex; align-items: center; justify-content: center;
-        }
-        .q-a-box { border-color: #d32f2f; box-shadow: 0 4px 0 #b71c1c; }
-        .q-b-box { border-color: #1976d2; box-shadow: 0 4px 0 #0d47a1; }
-
-        .answer-btn {
-            padding: 12px 15px; font-family: 'Patrick Hand', cursive; font-size: 1.2rem; font-weight: bold;
-            background-color: #fff; border: 3px solid #333; border-radius: 10px; cursor: pointer;
-            text-align: left; transition: all 0.2s; box-shadow: 0 4px 0 #999;
-        }
-        .answer-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #999; }
-        .answer-btn:active { transform: translateY(2px); box-shadow: none; }
-
-        .btn-a { border-color: #d32f2f; box-shadow: 0 4px 0 #b71c1c; }
-        .btn-a:hover { background-color: #ffebee; }
-        .btn-b { border-color: #1976d2; box-shadow: 0 4px 0 #0d47a1; }
-        .btn-b:hover { background-color: #e3f2fd; }
-
-        .answer-btn.correct { background-color: #4caf50 !important; color: white; border-color: #2e7d32 !important; }
-        .answer-btn.wrong { background-color: #f44336 !important; color: white; border-color: #c62828 !important; }
-
-        /* Tombol Hentikan Permainan */
-        .btn-end-game {
-            align-self: center; margin-top: 10px; padding: 5px 15px;
-            font-family: 'Patrick Hand', cursive; font-size: 1rem; font-weight: bold;
-            color: #666; background: none; border: none; cursor: pointer; text-decoration: underline;
-            transition: color 0.2s;
-        }
-        .btn-end-game:hover { color: #d32f2f; }
-
-        /* --- MODAL --- */
-        .modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.6);
-            display: flex; justify-content: center; align-items: center; z-index: 100; opacity: 0; visibility: hidden; transition: all 0.3s ease;
-        }
-        .modal-overlay.active { opacity: 1; visibility: visible; }
-        .modal-content {
-            background-color: #fff; border: 4px solid #1b5e20; border-radius: 15px; padding: 30px;
-            width: 90%; max-width: 500px; text-align: center; box-shadow: 8px 8px 0px #81c784;
-            position: relative; transform: translateY(-20px); transition: all 0.3s ease; color: #1a2e1a;
-        }
-        .modal-overlay.active .modal-content { transform: translateY(0); }
-        .close-btn { position: absolute; top: 10px; right: 15px; font-size: 1.5rem; cursor: pointer; color: #1b5e20; font-weight: bold; }
-        .modal-title { font-size: 2rem; color: #1b5e20; margin-bottom: 15px; border-bottom: 2px dashed #81c784; padding-bottom: 10px; }
-        .modal-text { font-size: 1.2rem; margin-bottom: 20px; line-height: 1.5; text-align: left; }
-
-        .winner-animation { font-size: 5rem; margin-bottom: 10px; animation: bounce 1s infinite alternate; }
-        @keyframes bounce { 0% { transform: translateY(0); } 100% { transform: translateY(-20px); } }
-        .winner-name { font-size: 2.5rem; font-weight: bold; color: #f57c00; margin-bottom: 20px; font-family: 'Permanent Marker', cursive; }
-        
-        /* STATISTIK KEDUA TIM DI MODAL */
-        .stats-container { display: flex; justify-content: space-between; gap: 15px; margin-bottom: 20px; }
-        .team-stat-box { flex: 1; background-color: #f5f5f5; border-radius: 10px; padding: 15px; border: 2px solid #ccc; }
-        .team-stat-title { font-size: 1.2rem; font-weight: bold; margin-bottom: 10px; color: #333; }
-        .stat-row { display: flex; justify-content: space-between; font-size: 1.1rem; margin-bottom: 5px; }
-        .val-correct { color: #4caf50; font-weight: bold; }
-        .val-wrong { color: #f44336; font-weight: bold; }
     </style>
 </head>
 <body>
@@ -270,11 +126,8 @@
         <div class="floating-element el-3">C</div><div class="floating-element el-4">G</div>
     </div>
 
-    <audio id="bg-music" loop><source src="lagu.mp3" type="audio/mpeg"></audio>
-
     <div class="top-controls">
         <button class="icon-btn" id="open-creator">👥</button>
-        <button class="icon-btn" id="mute-btn">🔊</button>
     </div>
 
     <!-- ================= HALAMAN 1: MENU UTAMA ================= -->
@@ -287,408 +140,49 @@
             <div class="menu-box">
                 <a href="#" class="btn-menu">CARA MAIN</a>
                 <a href="#" class="btn-menu">CP / TP</a>
-                <button class="btn-menu btn-play" onclick="switchPage('page-select')">PILIH PERMAINAN</button>
+                <button class="btn-menu btn-play" onclick="switchPage('page-pilih')">PILIH PERMAINAN</button>
             </div>
         </div>
     </div>
 
     <!-- ================= HALAMAN 2: PILIH PERMAINAN ================= -->
-    <div class="page-section" id="page-select">
-        <div class="container-arena">
-            <div class="arena-box">
-                <div class="game-row">
-                    <button class="btn-lomba" onclick="switchPage('page-tt-setup')">
-                        <span>TARIK TAMBANG</span><span class="btn-icon">🪢</span>
+    <div class="page-section" id="page-pilih">
+        <div class="container-pilih">
+            <div class="pilih-box">
+                
+                <!-- GAME UTAMA: TARIK TAMBANG -->
+                <div class="game-utama-section">
+                    <div class="label-utama">⭐ GAME UTAMA ⭐</div>
+                    <button class="btn-tarik" onclick="window.location.href='tarik-tambang.html'">
+                        <span>🪢</span> TARIK TAMBANG <span>🪢</span>
                     </button>
-                    <button class="btn-info" onclick="openModal('modal-tarik'); event.stopPropagation();">?</button>
                 </div>
-                <div class="game-row">
-                    <!-- TOMBOL FAMILY 100 SUDAH DIARAHKAN KE FILE BARU -->
-                    <button class="btn-lomba" onclick="window.location.href='family-100.html'">
-                        <span>FAMILY 100</span><span class="btn-icon">💯</span>
+
+                <!-- GAME LAINNYA -->
+                <div class="game-lain-section">
+                    <div class="label-lain">--- Game Lainnya ---</div>
+                    
+                    <button class="btn-lain" onclick="window.location.href='family-100.html'">
+                        <span>FAMILY 100</span> <span>💯</span>
                     </button>
-                    <button class="btn-info" onclick="openModal('modal-family'); event.stopPropagation();">?</button>
+                    
+                    <!-- Nanti kamu bisa menambahkan game lain di sini -->
+                    <button class="btn-lain" onclick="alert('Segera hadir!')">
+                        <span>KUIS TEBAK GAMBAR</span> <span>🖼️</span>
+                    </button>
                 </div>
+
             </div>
             <button class="btn-back" onclick="switchPage('page-main')">⬅ Kembali ke Menu</button>
         </div>
     </div>
 
-    <!-- ================= HALAMAN 3: SETUP TARIK TAMBANG ================= -->
-    <div class="page-section" id="page-tt-setup">
-        <div class="setup-box">
-            <h1 class="title" style="font-size: 2rem; text-align: center;">PENGATURAN PERTANDINGAN</h1>
-            
-            <div class="input-group">
-                <label>Nama Tim Kiri (Merah):</label>
-                <input type="text" id="input-team-a" value="Tim Helix">
-            </div>
-            <div class="input-group">
-                <label>Nama Tim Kanan (Biru):</label>
-                <input type="text" id="input-team-b" value="Tim RNA">
-            </div>
-
-            <div class="input-group">
-                <label>Pilih Waktu (Detik):</label>
-                <div class="timer-options">
-                    <button class="timer-btn" onclick="selectTime(30, this)">30</button>
-                    <button class="timer-btn selected" onclick="selectTime(60, this)">60</button>
-                    <button class="timer-btn" onclick="selectTime(90, this)">90</button>
-                    <button class="timer-btn" onclick="selectTime(120, this)">120</button>
-                </div>
-            </div>
-
-            <button class="btn-start" onclick="startGameTT()">MULAI!</button>
-            <button class="btn-back" style="align-self:center;" onclick="switchPage('page-select')">⬅ Batal</button>
-        </div>
-    </div>
-
-    <!-- ================= HALAMAN 4: GAME TARIK TAMBANG ================= -->
-    <div class="page-section" id="page-tt-game">
-        <div class="game-container-tt">
-            
-            <!-- Timer di Tengah Atas -->
-            <div class="timer-display" id="tt-timer">01:00</div>
-
-            <!-- Area Tarik Tambang -->
-            <div class="tug-of-war-area">
-                <div class="center-line"></div>
-
-                <!-- Tali DNA SVG (Merah & Biru Muda) -->
-                <div class="rope-container" id="rope-visual">
-                    <svg class="svg-rope" viewBox="0 0 1000 100" preserveAspectRatio="none">
-                        <!-- Pita Biru Muda (Belakang) -->
-                        <path d="M0,50 Q50,10 100,50 T200,50 T300,50 T400,50 T500,50 T600,50 T700,50 T800,50 T900,50 T1000,50" 
-                              fill="none" stroke="#81d4fa" stroke-width="15" stroke-linecap="round"/>
-                        <!-- Pita Merah (Depan) -->
-                        <path d="M0,50 Q50,90 100,50 T200,50 T300,50 T400,50 T500,50 T600,50 T700,50 T800,50 T900,50 T1000,50" 
-                              fill="none" stroke="#d32f2f" stroke-width="15" stroke-linecap="round"/>
-                    </svg>
-                    <div class="dna-knot"></div>
-                </div>
-                
-                <!-- Karakter Tim A (Kiri) -->
-                <div class="team-wrapper team-a-wrapper" id="visual-team-a">
-                    <div class="team-name-badge team-a-badge" id="display-team-a">TIM A</div>
-                    <div class="practitioners">
-                        <span>👨‍🔬</span><span>👩‍🔬</span>
-                    </div>
-                </div>
-
-                <!-- Karakter Tim B (Kanan) -->
-                <div class="team-wrapper team-b-wrapper" id="visual-team-b">
-                    <div class="team-name-badge team-b-badge" id="display-team-b">TIM B</div>
-                    <div class="practitioners">
-                        <span>👩‍🔬</span><span>👨‍🔬</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Area Soal & Jawaban -->
-            <div class="quiz-area">
-                <!-- Kolom Kiri (Soal A) - 4 Pilihan -->
-                <div class="quiz-column">
-                    <div class="question-box q-a-box" id="question-a">Memuat soal...</div>
-                    <button class="answer-btn btn-a" id="opt-a-0" onclick="answerTT(0, 'a', this)">A. Pilihan</button>
-                    <button class="answer-btn btn-a" id="opt-a-1" onclick="answerTT(1, 'a', this)">B. Pilihan</button>
-                    <button class="answer-btn btn-a" id="opt-a-2" onclick="answerTT(2, 'a', this)">C. Pilihan</button>
-                    <button class="answer-btn btn-a" id="opt-a-3" onclick="answerTT(3, 'a', this)">D. Pilihan</button>
-                </div>
-
-                <!-- Kolom Kanan (Soal B) - 4 Pilihan -->
-                <div class="quiz-column">
-                    <div class="question-box q-b-box" id="question-b">Memuat soal...</div>
-                    <button class="answer-btn btn-b" id="opt-b-0" onclick="answerTT(0, 'b', this)">A. Pilihan</button>
-                    <button class="answer-btn btn-b" id="opt-b-1" onclick="answerTT(1, 'b', this)">B. Pilihan</button>
-                    <button class="answer-btn btn-b" id="opt-b-2" onclick="answerTT(2, 'b', this)">C. Pilihan</button>
-                    <button class="answer-btn btn-b" id="opt-b-3" onclick="answerTT(3, 'b', this)">D. Pilihan</button>
-                </div>
-            </div>
-
-            <!-- Tombol Hentikan Permainan (Kecil) -->
-            <button class="btn-end-game" onclick="endGameTT()">Hentikan Permainan</button>
-        </div>
-    </div>
-
-    <!-- ================= MODAL CARA MAIN ================= -->
-    <div class="modal-overlay" id="modal-tarik">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('modal-tarik')">&times;</span>
-            <h2 class="modal-title">Cara Main: Tarik Tambang</h2>
-            <div class="modal-text">
-                <p>1. Pilih waktu dan masukkan nama tim.</p>
-                <p>2. Tiap tim mendapat soal acak berbeda dengan 4 pilihan ganda (A, B, C, D).</p>
-                <p>3. Jawaban benar = tali tertarik ke pihakmu & streak bertambah. Jawaban salah = tali tertarik ke lawan & streak hangus.</p>
-                <p>4. Menang jika mencapai <b>4 jawaban benar berturut-turut (streak)</b>.</p>
-                <p>5. Jika waktu habis, tim dengan total jawaban benar terbanyak menang.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- ================= MODAL PEMENANG ================= -->
-    <div class="modal-overlay" id="modal-winner">
-        <div class="modal-content">
-            <div class="winner-animation">🏆</div>
-            <h2 class="modal-title" style="border:none; margin-bottom:5px;" id="winner-reason">PEMENANGNYA ADALAH</h2>
-            <div class="winner-name" id="winner-name">Tim A</div>
-            
-            <div class="stats-container">
-                <div class="team-stat-box">
-                    <div class="team-stat-title" id="stat-name-a">Tim A</div>
-                    <div class="stat-row"><span>Benar:</span> <span class="val-correct" id="stat-correct-a">0</span></div>
-                    <div class="stat-row"><span>Salah:</span> <span class="val-wrong" id="stat-wrong-a">0</span></div>
-                </div>
-                <div class="team-stat-box">
-                    <div class="team-stat-title" id="stat-name-b">Tim B</div>
-                    <div class="stat-row"><span>Benar:</span> <span class="val-correct" id="stat-correct-b">0</span></div>
-                    <div class="stat-row"><span>Salah:</span> <span class="val-wrong" id="stat-wrong-b">0</span></div>
-                </div>
-            </div>
-            
-            <button class="btn-start" style="background-color: #4caf50; box-shadow: 0 4px 0 #2e7d32;" onclick="closeModal('modal-winner'); endGameTT();">Kembali ke Menu</button>
-        </div>
-    </div>
-
-    <div class="modal-overlay" id="creator-modal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('creator-modal')">&times;</span>
-            <h2 class="modal-title">Tentang Kreator</h2>
-            <div class="modal-text" style="text-align:center;">
-                <p><b>Naztarbaja</b></p>
-            </div>
-        </div>
-    </div>
-
     <script>
-        // ==========================================
-        // KUMPULAN SOAL
-        // ==========================================
-        const daftarSoal = [
-            { soal: "Apa kepanjangan dari DNA?", pilihan: ["Deoxyribonucleic Acid", "Dinucleic Acid", "Deoxyribose Acid", "Dioxy Acid"], jawaban: 0 },
-            { soal: "Basa nitrogen yang berpasangan dengan Adenin adalah...", pilihan: ["Guanin", "Sitosin", "Timin", "Urasil"], jawaban: 2 },
-            { soal: "Gen terletak pada bagian sel...", pilihan: ["Sitoplasma", "Kromosom", "Membran sel", "Ribosom"], jawaban: 1 },
-            { soal: "Persilangan monohibrid menghasilkan perbandingan fenotipe...", pilihan: ["1:1", "3:1", "1:2:1", "9:3:3:1"], jawaban: 1 },
-            { soal: "Penderita albino memiliki genotipe...", pilihan: ["AA", "Aa", "aa", "AB"], jawaban: 2 },
-            // ... Tambahkan soal lain di sini nanti (sampai 15-20 soal) ...
-        ];
-
-        // Variabel Game State
-        let soalTimA = [];
-        let soalTimB = [];
-        let indexSoalA = 0;
-        let indexSoalB = 0;
-
-        // Fungsi Mengacak Array (Fisher-Yates)
-        function shuffleArray(array) {
-            let currentIndex = array.length, randomIndex;
-            while (currentIndex != 0) {
-                randomIndex = Math.floor(Math.random() * currentIndex);
-                currentIndex--;
-                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
-            }
-            return array;
-        }
-
-        // --- 1. Logika Pindah Halaman ---
         function switchPage(pageId) {
             const pages = document.querySelectorAll('.page-section');
             pages.forEach(page => page.classList.remove('active'));
             document.getElementById(pageId).classList.add('active');
         }
-
-        // --- 2. Logika Setup Tarik Tambang ---
-        let selectedTime = 60; 
-
-        function selectTime(seconds, btnElement) {
-            selectedTime = seconds;
-            document.querySelectorAll('.timer-btn').forEach(btn => btn.classList.remove('selected'));
-            btnElement.classList.add('selected');
-        }
-
-        function startGameTT() {
-            document.getElementById('display-team-a').innerText = document.getElementById('input-team-a').value || 'Tim A';
-            document.getElementById('display-team-b').innerText = document.getElementById('input-team-b').value || 'Tim B';
-            
-            // Reset Game State
-            ropePosition = 0;
-            scoreA = 0; scoreB = 0;
-            wrongA = 0; wrongB = 0;
-            streakA = 0; streakB = 0;
-            updateRopeVisual();
-            
-            // Acak Soal
-            if (daftarSoal.length > 0) {
-                let acak1 = shuffleArray([...daftarSoal]);
-                let acak2 = shuffleArray([...daftarSoal]);
-                soalTimA = acak1;
-                soalTimB = acak2;
-                indexSoalA = 0;
-                indexSoalB = 0;
-                muatSoal('a');
-                muatSoal('b');
-            } else {
-                alert("Daftar soal kosong! Silakan isi di kode JavaScript.");
-            }
-            
-            switchPage('page-tt-game');
-            startTimer(selectedTime);
-        }
-
-        function muatSoal(team) {
-            let soalSekarang;
-            if (team === 'a') {
-                soalSekarang = soalTimA[indexSoalA];
-                document.getElementById('question-a').innerText = soalSekarang.soal;
-                for(let i=0; i<4; i++) document.getElementById('opt-a-'+i).innerText = soalSekarang.pilihan[i];
-            } else {
-                soalSekarang = soalTimB[indexSoalB];
-                document.getElementById('question-b').innerText = soalSekarang.soal;
-                for(let i=0; i<4; i++) document.getElementById('opt-b-'+i).innerText = soalSekarang.pilihan[i];
-            }
-        }
-
-        // --- 3. Logika Waktu & Timer ---
-        let timeLeft = 60;
-        let timerInterval;
-
-        function startTimer(duration) {
-            timeLeft = duration;
-            updateTimerDisplay();
-            clearInterval(timerInterval);
-            timerInterval = setInterval(() => {
-                timeLeft--;
-                updateTimerDisplay();
-                if (timeLeft <= 0) {
-                    clearInterval(timerInterval);
-                    checkWinnerByTime();
-                }
-            }, 1000);
-        }
-
-        function updateTimerDisplay() {
-            const minutes = Math.floor(timeLeft / 60);
-            const seconds = timeLeft % 60;
-            document.getElementById('tt-timer').innerText = 
-                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-        }
-
-        // --- 4. Logika Gameplay Tarik Tambang (Streak 4) ---
-        let ropePosition = 0; 
-        let scoreA = 0; 
-        let scoreB = 0; 
-        let wrongA = 0; 
-        let wrongB = 0; 
-        let streakA = 0; 
-        let streakB = 0; 
-
-        function answerTT(optionIndex, team, btnElement) {
-            let soalSekarang = (team === 'a') ? soalTimA[indexSoalA] : soalTimB[indexSoalB];
-            const isCorrect = (optionIndex === soalSekarang.jawaban);
-
-            if (team === 'a') {
-                if (isCorrect) {
-                    scoreA++; streakA++; 
-                    ropePosition -= 8; 
-                    if (streakA >= 4) { declareWinner('a', 'Mencapai 4 Streak!'); return; }
-                } else {
-                    wrongA++; streakA = 0; 
-                    ropePosition += 8; 
-                }
-                indexSoalA = (indexSoalA + 1) % soalTimA.length;
-                muatSoal('a');
-            } else if (team === 'b') {
-                if (isCorrect) {
-                    scoreB++; streakB++;
-                    ropePosition += 8; 
-                    if (streakB >= 4) { declareWinner('b', 'Mencapai 4 Streak!'); return; }
-                } else {
-                    wrongB++; streakB = 0;
-                    ropePosition -= 8; 
-                }
-                indexSoalB = (indexSoalB + 1) % soalTimB.length;
-                muatSoal('b');
-            }
-
-            if (ropePosition < -40) ropePosition = -40;
-            if (ropePosition > 40) ropePosition = 40;
-
-            updateRopeVisual();
-
-            if(isCorrect) btnElement.classList.add('correct');
-            else btnElement.classList.add('wrong');
-
-            setTimeout(() => { btnElement.classList.remove('correct', 'wrong'); }, 500);
-        }
-
-        function updateRopeVisual() {
-            document.getElementById('rope-visual').style.transform = `translateX(${ropePosition}%)`;
-            document.getElementById('visual-team-a').style.transform = `translateX(${ropePosition}%)`;
-            document.getElementById('visual-team-b').style.transform = `translateX(${ropePosition}%)`;
-        }
-
-        // --- 5. Logika Pemenang & Statistik ---
-        function checkWinnerByTime() {
-            if (scoreA > scoreB) {
-                declareWinner('a', 'Waktu Habis! Poin Terbanyak.');
-            } else if (scoreB > scoreA) {
-                declareWinner('b', 'Waktu Habis! Poin Terbanyak.');
-            } else {
-                showWinnerModal("SERI!", "Tidak ada yang menang.");
-            }
-        }
-
-        function declareWinner(team, reason) {
-            clearInterval(timerInterval);
-            let winnerName = (team === 'a') ? document.getElementById('display-team-a').innerText : document.getElementById('display-team-b').innerText;
-            showWinnerModal(winnerName, reason);
-        }
-
-        function showWinnerModal(winnerText, reasonText) {
-            document.getElementById('winner-name').innerText = winnerText;
-            document.getElementById('winner-reason').innerText = reasonText;
-            
-            document.getElementById('stat-name-a').innerText = document.getElementById('display-team-a').innerText;
-            document.getElementById('stat-correct-a').innerText = scoreA;
-            document.getElementById('stat-wrong-a').innerText = wrongA;
-
-            document.getElementById('stat-name-b').innerText = document.getElementById('display-team-b').innerText;
-            document.getElementById('stat-correct-b').innerText = scoreB;
-            document.getElementById('stat-wrong-b').innerText = wrongB;
-
-            openModal('modal-winner');
-        }
-
-        function endGameTT() {
-            clearInterval(timerInterval);
-            switchPage('page-select');
-        }
-
-        // --- 6. Logika UI Umum (Modal & Musik) ---
-        function openModal(modalId) { document.getElementById(modalId).classList.add('active'); }
-        function closeModal(modalId) { document.getElementById(modalId).classList.remove('active'); }
-        
-        const modals = document.querySelectorAll('.modal-overlay');
-        modals.forEach(modal => {
-            modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('active'); });
-        });
-
-        const muteBtn = document.getElementById('mute-btn');
-        const bgMusic = document.getElementById('bg-music');
-        document.body.addEventListener('click', function playMusic() {
-            if(bgMusic.paused) bgMusic.play().catch(e => console.log("Menunggu interaksi user."));
-            document.body.removeEventListener('click', playMusic);
-        });
-
-        muteBtn.addEventListener('click', (e) => {
-            e.stopPropagation(); 
-            bgMusic.muted = !bgMusic.muted;
-            muteBtn.innerText = bgMusic.muted ? '🔇' : '🔊';
-        });
-
-        document.getElementById('open-creator').addEventListener('click', (e) => { 
-            e.stopPropagation(); 
-            openModal('creator-modal');
-        });
     </script>
 </body>
 </html>
