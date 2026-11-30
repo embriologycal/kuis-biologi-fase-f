@@ -65,24 +65,6 @@
             font-weight: bold;
         }
 
-        /* Tombol Cepat Waktu */
-        .quick-times {
-            display: flex;
-            gap: 10px;
-            margin-top: 5px;
-        }
-        .quick-btn {
-            padding: 5px 15px;
-            font-family: 'Patrick Hand', cursive;
-            font-size: 1rem;
-            background-color: #e8f5e9;
-            border: 2px solid #81c784;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .quick-btn:hover { background-color: #c8e6c9; }
-
         .btn-start {
             background-color: #f57c00; color: white; font-family: 'Patrick Hand', cursive; font-size: 1.8rem; font-weight: bold;
             padding: 15px; border: none; border-radius: 10px; cursor: pointer; transition: all 0.2s;
@@ -229,18 +211,12 @@
                 <input type="text" id="input-team-b" value="Tim RNA">
             </div>
 
-            <!-- Input Waktu Kustom -->
+            <!-- Input Waktu Kustom (Tanpa Tombol Cepat) -->
             <div class="input-group">
                 <label>Atur Waktu Bermain:</label>
                 <div class="time-input-wrapper">
                     <input type="number" id="input-waktu" value="60" min="10" max="999">
                     <span>Detik</span>
-                </div>
-                <!-- Tombol Cepat (Opsional) -->
-                <div class="quick-times">
-                    <button class="quick-btn" onclick="setQuickTime(30)">30s</button>
-                    <button class="quick-btn" onclick="setQuickTime(60)">60s</button>
-                    <button class="quick-btn" onclick="setQuickTime(90)">90s</button>
                 </div>
             </div>
 
@@ -371,11 +347,6 @@
             document.getElementById(pageId).classList.add('active');
         }
 
-        // Fungsi untuk tombol cepat waktu
-        function setQuickTime(seconds) {
-            document.getElementById('input-waktu').value = seconds;
-        }
-
         function startGameTT() {
             document.getElementById('display-team-a').innerText = document.getElementById('input-team-a').value || 'Tim A';
             document.getElementById('display-team-b').innerText = document.getElementById('input-team-b').value || 'Tim B';
@@ -481,7 +452,6 @@
             else btnElement.classList.add('wrong');
             setTimeout(() => { btnElement.classList.remove('correct', 'wrong'); }, 500);
 
-            // Cek jika kedua tim sudah kehabisan soal
             if (indexSoalA >= soalTimA.length && indexSoalB >= soalTimB.length) {
                 checkWinnerByTime(); 
                 return;
