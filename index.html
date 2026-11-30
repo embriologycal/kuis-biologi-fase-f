@@ -67,7 +67,7 @@
         .btn-play:hover { background-color: #e1bee7; box-shadow: 3px 3px 0px #6a1b9a; }
 
         /* --- DESAIN HALAMAN PILIH PERMAINAN --- */
-        .container-pilih { width: 90%; max-width: 600px; display: flex; flex-direction: column; align-items: center; z-index: 1; padding: 20px;}
+        .container-pilih { width: 90%; max-width: 650px; display: flex; flex-direction: column; align-items: center; z-index: 1; padding: 20px;}
         .pilih-box {
             border: 5px solid #1b5e20; border-radius: 30px; background-color: rgba(255, 255, 255, 0.95);
             padding: 50px 30px 30px 30px; width: 100%; box-shadow: 10px 10px 0px #81c784;
@@ -79,23 +79,40 @@
             font-size: 1.3rem; font-weight: bold; letter-spacing: 2px; white-space: nowrap;
         }
 
+        /* Baris Tombol Game + Info */
+        .game-row { display: flex; align-items: stretch; gap: 15px; width: 100%; }
+
+        /* Tombol Tarik Tambang */
         .btn-tarik {
-            display: flex; align-items: center; justify-content: center; gap: 20px; width: 100%; padding: 30px;
-            font-family: 'Permanent Marker', cursive; font-size: 2.5rem; background-color: #fff;
+            display: flex; align-items: center; justify-content: center; gap: 20px; flex: 1; padding: 25px;
+            font-family: 'Permanent Marker', cursive; font-size: 2.2rem; background-color: #fff;
             border: 4px dashed #d32f2f; border-radius: 20px; cursor: pointer; text-decoration: none;
             color: #d32f2f; transition: all 0.2s ease; position: relative; overflow: hidden;
         }
         .btn-tarik:hover { background-color: #ffebee; transform: scale(1.02) translateY(-3px); box-shadow: 0px 8px 0px #d32f2f; border-style: solid; }
         .btn-tarik:active { transform: translateY(2px); box-shadow: none; }
 
+        /* Tombol Game Lainnya */
         .btn-game-lain {
-            display: flex; align-items: center; justify-content: center; gap: 15px; width: 100%; padding: 20px;
+            display: flex; align-items: center; justify-content: center; gap: 15px; flex: 1; padding: 20px;
             font-family: 'Patrick Hand', cursive; font-size: 1.8rem; font-weight: bold; background-color: #fff;
             border: 3px solid #6a1b9a; border-radius: 15px; cursor: pointer; text-decoration: none;
             color: #6a1b9a; transition: all 0.2s ease;
         }
         .btn-game-lain:hover { background-color: #f3e5f5; transform: scale(1.02); box-shadow: 0px 5px 0px #6a1b9a; }
         .btn-game-lain:active { transform: translateY(2px); box-shadow: none; }
+
+        /* Tombol Info Kecil (?) */
+        .btn-info {
+            width: 60px; background-color: #fff; border-radius: 15px;
+            font-size: 2rem; cursor: pointer; display: flex; justify-content: center; align-items: center;
+            transition: all 0.2s ease; box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+        }
+        .btn-info.tt-info { border: 3px solid #d32f2f; color: #d32f2f; }
+        .btn-info.tt-info:hover { background-color: #ffebee; transform: translateY(-2px); box-shadow: 0 6px 0 #b71c1c; }
+        .btn-info.lain-info { border: 3px solid #6a1b9a; color: #6a1b9a; }
+        .btn-info.lain-info:hover { background-color: #f3e5f5; transform: translateY(-2px); box-shadow: 0 6px 0 #4a148c; }
+        .btn-info:active { transform: translateY(3px); box-shadow: none; }
 
         .btn-back {
             display: inline-block; margin-top: 15px; padding: 10px 20px; font-size: 1.5rem;
@@ -117,6 +134,7 @@
         .modal-overlay.active .modal-content { transform: translateY(0); }
         .close-btn { position: absolute; top: 10px; right: 15px; font-size: 1.5rem; cursor: pointer; color: #1b5e20; font-weight: bold; }
         .modal-title { font-size: 2rem; color: #1b5e20; margin-bottom: 10px; font-family: 'Permanent Marker', cursive;}
+        .modal-text { font-size: 1.2rem; margin-bottom: 20px; line-height: 1.5; text-align: left; }
 
         /* --- MODAL GAME LAINNYA --- */
         .modal-game-lain-content { border: 4px solid #6a1b9a; box-shadow: 8px 8px 0px #ab47bc; max-width: 450px; }
@@ -140,55 +158,19 @@
         }
         .game-card-modal.more-card:hover { transform: none; background-color: #f5f5f5; }
 
-        /* --- MODAL CP/TP KHUSUS --- */
-        .modal-cptp-content {
-            border: 4px solid #1b5e20; box-shadow: 8px 8px 0px #81c784;
-            max-width: 750px; text-align: left; padding: 30px;
-        }
-        .modal-cptp-content .modal-title { text-align: center; border-bottom: 2px dashed #81c784; padding-bottom: 10px; margin-bottom: 20px;}
-        
-        .cptp-scroll-area {
-            max-height: 60vh;
-            overflow-y: auto;
-            padding-right: 10px;
-            font-size: 1.1rem;
-            line-height: 1.6;
-            color: #333;
-        }
-
-        /* Scrollbar Kustom */
-        .cptp-scroll-area::-webkit-scrollbar { width: 8px; }
-        .cptp-scroll-area::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
-        .cptp-scroll-area::-webkit-scrollbar-thumb { background: #81c784; border-radius: 10px; }
-        .cptp-scroll-area::-webkit-scrollbar-thumb:hover { background: #4caf50; }
-
-        .cptp-section-title {
-            font-family: 'Permanent Marker', cursive;
-            color: #2e7d32;
-            font-size: 1.4rem;
-            margin-top: 15px;
-            margin-bottom: 10px;
-        }
-        .cptp-text {
-            margin-bottom: 15px;
-            text-align: justify;
-        }
-        .cptp-list {
-            list-style-type: none;
-            padding-left: 0;
-        }
-        .cptp-list li {
-            margin-bottom: 10px;
-            padding-left: 20px;
-            position: relative;
-        }
-        .cptp-list li::before {
-            content: "🧬";
-            position: absolute;
-            left: 0;
-            font-size: 0.9rem;
-            top: 2px;
-        }
+        /* --- MODAL CP/TP & CARA MENGGUNAKAN --- */
+        .modal-long-content { border: 4px solid #1b5e20; box-shadow: 8px 8px 0px #81c784; max-width: 750px; text-align: left; padding: 30px; }
+        .modal-long-content .modal-title { text-align: center; border-bottom: 2px dashed #81c784; padding-bottom: 10px; margin-bottom: 20px;}
+        .scroll-area { max-height: 60vh; overflow-y: auto; padding-right: 10px; font-size: 1.1rem; line-height: 1.6; color: #333; }
+        .scroll-area::-webkit-scrollbar { width: 8px; }
+        .scroll-area::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
+        .scroll-area::-webkit-scrollbar-thumb { background: #81c784; border-radius: 10px; }
+        .scroll-area::-webkit-scrollbar-thumb:hover { background: #4caf50; }
+        .section-title { font-family: 'Permanent Marker', cursive; color: #2e7d32; font-size: 1.4rem; margin-top: 15px; margin-bottom: 10px; }
+        .section-text { margin-bottom: 15px; text-align: justify; }
+        .custom-list { list-style-type: none; padding-left: 0; }
+        .custom-list li { margin-bottom: 10px; padding-left: 20px; position: relative; }
+        .custom-list li::before { content: "🧬"; position: absolute; left: 0; font-size: 0.9rem; top: 2px; }
     </style>
 </head>
 <body>
@@ -212,33 +194,102 @@
             </div>
             <p class="subtitle">FASE F - GENETIKA</p>
             <div class="menu-box">
-                <a href="#" class="btn-menu">CARA BERMAIN</a>
-                <!-- Tombol CP/TP -->
+                <!-- Tombol diubah menjadi CARA MENGGUNAKAN -->
+                <button class="btn-menu" onclick="openModal('modal-cara-guna')">CARA MENGGUNAKAN</button>
                 <button class="btn-menu" onclick="openModal('modal-cptp')">CP / TP</button>
                 <button class="btn-menu btn-play" onclick="switchPage('page-pilih')">PILIH PERMAINAN</button>
             </div>
         </div>
     </div>
 
-    <!-- ================= HALAMAN 2: PILIH PERMAINAN ================= -->
+    <!-- ================= HALAMAN 2: PILIH PERMAINAN (DENGAN TOMBOL INFO) ================= -->
     <div class="page-section" id="page-pilih">
         <div class="container-pilih">
             <div class="pilih-box">
                 
-                <button class="btn-tarik" onclick="window.location.href='tarik-tambang.html'">
-                    <span>🪢</span> TARIK TAMBANG <span>🪢</span>
-                </button>
+                <!-- Baris Tarik Tambang + Info -->
+                <div class="game-row">
+                    <button class="btn-tarik" onclick="window.location.href='tarik-tambang.html'">
+                        <span>🪢</span> TARIK TAMBANG <span>🪢</span>
+                    </button>
+                    <button class="btn-info tt-info" onclick="openModal('modal-cara-tt')">?</button>
+                </div>
 
-                <button class="btn-game-lain" onclick="openModal('modal-game-lain')">
-                    🎮 GAME LAINNYA
-                </button>
+                <!-- Baris Game Lainnya + Info -->
+                <div class="game-row">
+                    <button class="btn-game-lain" onclick="openModal('modal-game-lain')">
+                        🎮 GAME LAINNYA
+                    </button>
+                    <button class="btn-info lain-info" onclick="openModal('modal-cara-lain')">?</button>
+                </div>
 
             </div>
             <button class="btn-back" onclick="switchPage('page-main')">⬅ Kembali ke Menu</button>
         </div>
     </div>
 
-    <!-- ================= MODAL GAME LAINNYA ================= -->
+    <!-- ================= MODAL CARA MENGGUNAKAN WEBSITE ================= -->
+    <div class="modal-overlay" id="modal-cara-guna">
+        <div class="modal-content modal-long-content">
+            <span class="close-btn" onclick="closeModal('modal-cara-guna')">&times;</span>
+            <h2 class="modal-title">Cara Menggunakan Website Embriological</h2>
+            <div class="scroll-area">
+                <div class="section-text">Selamat datang di <b>Embriological</b>! Website ini dirancang sebagai media pembelajaran interaktif berbasis permainan untuk materi Genetika (Fase F). Berikut adalah panduan penggunaannya:</div>
+                
+                <div class="section-title">1. Navigasi Menu Utama</div>
+                <div class="section-text">Di halaman utama, kamu bisa mengakses informasi <b>Capaian Pembelajaran (CP)</b> dan <b>Tujuan Pembelajaran (TP)</b>, serta melihat panduan ini. Untuk mulai bermain, klik tombol <b>PILIH PERMAINAN</b>.</div>
+                
+                <div class="section-title">2. Memilih Permainan</div>
+                <div class="section-text">Saat ini, game utama yang tersedia adalah <b>Tarik Tambang</b>. Kamu bisa membaca aturan mainnya dengan mengklik tombol tanda tanya (<b>?</b>) di samping tombol game. Game lain sedang dalam tahap pengembangan dan bisa diakses melalui tombol <b>Game Lainnya</b>.</div>
+                
+                <div class="section-title">3. Kontrol Layar & Suara</div>
+                <div class="section-text">Di pojok kanan atas hampir setiap halaman, terdapat tombol pengaturan:
+                    <ul class="custom-list" style="margin-top: 5px;">
+                        <li><b>Ikon Speaker (🔊):</b> Untuk menyalakan atau mematikan musik latar.</li>
+                        <li><b>Ikon Profil (👥):</b> Menampilkan informasi tentang kreator website.</li>
+                        <li><b>Ikon Fullscreen (⛶):</b> (Tersedia di dalam game) untuk memperbesar tampilan agar lebih seru dimainkan di proyektor.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL CARA BERMAIN TARIK TAMBANG ================= -->
+    <div class="modal-overlay" id="modal-cara-tt">
+        <div class="modal-content modal-long-content" style="border-color:#d32f2f; box-shadow: 8px 8px 0px #ef5350;">
+            <span class="close-btn" onclick="closeModal('modal-cara-tt')">&times;</span>
+            <h2 class="modal-title" style="color:#d32f2f; border-bottom-color: #ffcdd2;">Cara Bermain: Tarik Tambang</h2>
+            <div class="scroll-area">
+                <div class="section-text">Tarik Tambang adalah kuis adu cepat di mana dua tim berkompetisi untuk menarik tali DNA ke arah mereka.</div>
+                <div class="section-title" style="color:#d32f2f;">Aturan Main:</div>
+                <ul class="custom-list">
+                    <li>Sebelum mulai, masukkan <b>Nama Tim</b> dan atur <b>durasi waktu</b> permainan.</li>
+                    <li>Setiap tim akan mendapat soal kuis yang berbeda (diacak).</li>
+                    <li>Jawab soal dengan benar untuk menarik tali dan menambah <b>streak</b> (poin berturut-turut).</li>
+                    <li>Jika menjawab salah, tali akan ditarik oleh lawan.</li>
+                    <li><b>Menang Cepat:</b> Tim yang mencapai <b>4 jawaban benar berturut-turut</b> langsung menang.</li>
+                    <li>Jika waktu habis atau soal habis, tim dengan jawaban benar terbanyak menjadi pemenang.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL CARA BERMAIN GAME LAINNYA ================= -->
+    <div class="modal-overlay" id="modal-cara-lain">
+        <div class="modal-content modal-long-content" style="border-color:#6a1b9a; box-shadow: 8px 8px 0px #ab47bc;">
+            <span class="close-btn" onclick="closeModal('modal-cara-lain')">&times;</span>
+            <h2 class="modal-title" style="color:#6a1b9a; border-bottom-color: #e1bee7;">Cara Bermain: Game Lainnya</h2>
+            <div class="scroll-area">
+                <div class="section-text">Menu ini berisi kumpulan game tambahan untuk memperkaya pembelajaran.</div>
+                <ul class="custom-list">
+                    <li><b>Family 100:</b> Kuis tebak jawaban populer. Pemain bisa mengetik jawaban untuk membuka poin yang tersembunyi. Memiliki sistem 3 kesalahan dan rebutan.</li>
+                    <li><b>More Games:</b> Slot untuk game-game baru yang akan datang.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL GAME LAINNYA (DAFTAR) ================= -->
     <div class="modal-overlay" id="modal-game-lain">
         <div class="modal-content modal-game-lain-content">
             <span class="close-btn" onclick="closeModal('modal-game-lain')">&times;</span>
@@ -260,18 +311,18 @@
 
     <!-- ================= MODAL CP/TP ================= -->
     <div class="modal-overlay" id="modal-cptp">
-        <div class="modal-content modal-cptp-content">
+        <div class="modal-content modal-long-content">
             <span class="close-btn" onclick="closeModal('modal-cptp')">&times;</span>
             <h2 class="modal-title">Capaian & Tujuan Pembelajaran</h2>
             
-            <div class="cptp-scroll-area">
-                <div class="cptp-section-title">Capaian Pembelajaran (CP)</div>
-                <div class="cptp-text">
+            <div class="scroll-area">
+                <div class="section-title">Capaian Pembelajaran (CP)</div>
+                <div class="section-text">
                     Mengaitkan hubungan antara struktur dan fungsi organel di dalam sel; menerapkan prinsip-prinsip bioproses yang terjadi di dalam sel; menganalisis keterkaitan antar sistem organ dalam tubuh untuk merespons stimulus internal dan eksternal; menerapkan prinsip pewarisan sifat; mengaitkan mekanisme evolusi dengan proses terjadi keanekaragaman dan kelangsungan hidup organisme; menerapkan prinsip pertumbuhan dan perkembangan; serta menganalisis proses bioteknologi modern.
                 </div>
 
-                <div class="cptp-section-title">Tujuan Pembelajaran (TP)</div>
-                <ul class="cptp-list">
+                <div class="section-title">Tujuan Pembelajaran (TP)</div>
+                <ul class="custom-list">
                     <li>(A) Peserta didik (B) dapat mengidentifikasi pengertian gen, alel, genotipe, dan fenotipe (C) melalui kegiatan pembelajaran dan pengamatan materi pewarisan sifat (D) dengan benar minimal 80%.</li>
                     <li>(A) Peserta didik (B) dapat membedakan sifat dominan dan resesif (C) melalui penyajian contoh kasus pewarisan sifat dan permainan kuis Tarik Tambang (D) dengan tepat minimal 80%.</li>
                     <li>(A) Peserta didik (B) dapat menentukan kemungkinan genotipe dan fenotipe keturunan pada persilangan monohibrid (C) melalui penyelesaian soal menggunakan diagram Punnett (D) dengan ketepatan minimal 80%.</li>
@@ -286,13 +337,13 @@
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('creator-modal')">&times;</span>
             <h2 class="modal-title">Tentang Kreator</h2>
-            <div class="creator-info">
+            <div class="creator-info" style="font-size:1.2rem; margin-bottom:20px; line-height:1.5;">
                 <p><b>Naztarbaja</b></p>
                 <p style="font-size: 1rem; color: #666; margin-top: 5px;">(Deskripsi kelompok di sini)</p>
             </div>
-            <div class="social-links">
-                <a href="#" class="social-item"><span class="social-icon">📸</span> @.naztarbaja</a>
-                <a href="#" class="social-item"><span class="social-icon">🎵</span> @.naztarbaja</a>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+                <a href="#" style="text-decoration:none; color:#1b5e20; background:#e8f5e9; padding:10px; border-radius:5px; border:2px solid #66bb6a;"><span>📸</span> @.naztarbaja</a>
+                <a href="#" style="text-decoration:none; color:#1b5e20; background:#e8f5e9; padding:10px; border-radius:5px; border:2px solid #66bb6a;"><span>🎵</span> @.naztarbaja</a>
             </div>
         </div>
     </div>
