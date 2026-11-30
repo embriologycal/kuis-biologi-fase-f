@@ -92,9 +92,9 @@
         .btn-tarik:hover { background-color: #ffebee; transform: scale(1.02) translateY(-3px); box-shadow: 0px 8px 0px #d32f2f; border-style: solid; }
         .btn-tarik:active { transform: translateY(2px); box-shadow: none; }
 
-        /* Tombol Game Lainnya */
+        /* Tombol Game Lainnya (Sekarang Full Width tanpa ? di luar) */
         .btn-game-lain {
-            display: flex; align-items: center; justify-content: center; gap: 15px; flex: 1; padding: 20px;
+            display: flex; align-items: center; justify-content: center; gap: 15px; width: 100%; padding: 20px;
             font-family: 'Patrick Hand', cursive; font-size: 1.8rem; font-weight: bold; background-color: #fff;
             border: 3px solid #6a1b9a; border-radius: 15px; cursor: pointer; text-decoration: none;
             color: #6a1b9a; transition: all 0.2s ease;
@@ -102,7 +102,7 @@
         .btn-game-lain:hover { background-color: #f3e5f5; transform: scale(1.02); box-shadow: 0px 5px 0px #6a1b9a; }
         .btn-game-lain:active { transform: translateY(2px); box-shadow: none; }
 
-        /* Tombol Info Kecil (?) */
+        /* Tombol Info Kecil (Hanya untuk Tarik Tambang) */
         .btn-info {
             width: 60px; background-color: #fff; border-radius: 15px;
             font-size: 2rem; cursor: pointer; display: flex; justify-content: center; align-items: center;
@@ -110,8 +110,6 @@
         }
         .btn-info.tt-info { border: 3px solid #d32f2f; color: #d32f2f; }
         .btn-info.tt-info:hover { background-color: #ffebee; transform: translateY(-2px); box-shadow: 0 6px 0 #b71c1c; }
-        .btn-info.lain-info { border: 3px solid #6a1b9a; color: #6a1b9a; }
-        .btn-info.lain-info:hover { background-color: #f3e5f5; transform: translateY(-2px); box-shadow: 0 6px 0 #4a148c; }
         .btn-info:active { transform: translateY(3px); box-shadow: none; }
 
         .btn-back {
@@ -158,6 +156,16 @@
         }
         .game-card-modal.more-card:hover { transform: none; background-color: #f5f5f5; }
 
+        /* Tombol Info Kecil di Dalam Modal Game Lainnya */
+        .btn-info-modal {
+            display: inline-flex; justify-content: center; align-items: center;
+            width: 30px; height: 30px; border-radius: 50%;
+            background-color: #e3f2fd; color: #1976d2; border: 2px solid #1976d2;
+            font-size: 1rem; font-weight: bold; cursor: pointer;
+            margin-left: 10px; transition: 0.2s;
+        }
+        .btn-info-modal:hover { background-color: #1976d2; color: white; }
+
         /* --- MODAL CP/TP & CARA MENGGUNAKAN --- */
         .modal-long-content { border: 4px solid #1b5e20; box-shadow: 8px 8px 0px #81c784; max-width: 750px; text-align: left; padding: 30px; }
         .modal-long-content .modal-title { text-align: center; border-bottom: 2px dashed #81c784; padding-bottom: 10px; margin-bottom: 20px;}
@@ -171,6 +179,18 @@
         .custom-list { list-style-type: none; padding-left: 0; }
         .custom-list li { margin-bottom: 10px; padding-left: 20px; position: relative; }
         .custom-list li::before { content: "🧬"; position: absolute; left: 0; font-size: 0.9rem; top: 2px; }
+
+        /* --- MODAL KREATOR --- */
+        .creator-list {
+            list-style-type: none; padding: 0; margin-bottom: 20px;
+            text-align: left; background-color: #f5f5f5; border-radius: 10px;
+            padding: 15px; border: 2px solid #ccc;
+        }
+        .creator-list li {
+            font-size: 1.1rem; padding: 8px 10px;
+            border-bottom: 1px dashed #ccc; color: #333; font-weight: bold;
+        }
+        .creator-list li:last-child { border-bottom: none; }
     </style>
 </head>
 <body>
@@ -194,7 +214,6 @@
             </div>
             <p class="subtitle">FASE F - GENETIKA</p>
             <div class="menu-box">
-                <!-- Tombol diubah menjadi CARA MENGGUNAKAN -->
                 <button class="btn-menu" onclick="openModal('modal-cara-guna')">CARA MENGGUNAKAN</button>
                 <button class="btn-menu" onclick="openModal('modal-cptp')">CP / TP</button>
                 <button class="btn-menu btn-play" onclick="switchPage('page-pilih')">PILIH PERMAINAN</button>
@@ -202,12 +221,12 @@
         </div>
     </div>
 
-    <!-- ================= HALAMAN 2: PILIH PERMAINAN (DENGAN TOMBOL INFO) ================= -->
+    <!-- ================= HALAMAN 2: PILIH PERMAINAN ================= -->
     <div class="page-section" id="page-pilih">
         <div class="container-pilih">
             <div class="pilih-box">
                 
-                <!-- Baris Tarik Tambang + Info -->
+                <!-- Baris Tarik Tambang + Info (Di Luar) -->
                 <div class="game-row">
                     <button class="btn-tarik" onclick="window.location.href='tarik-tambang.html'">
                         <span>🪢</span> TARIK TAMBANG <span>🪢</span>
@@ -215,16 +234,39 @@
                     <button class="btn-info tt-info" onclick="openModal('modal-cara-tt')">?</button>
                 </div>
 
-                <!-- Baris Game Lainnya + Info -->
-                <div class="game-row">
-                    <button class="btn-game-lain" onclick="openModal('modal-game-lain')">
-                        🎮 GAME LAINNYA
-                    </button>
-                    <button class="btn-info lain-info" onclick="openModal('modal-cara-lain')">?</button>
-                </div>
+                <!-- Tombol Game Lainnya (Full Width, tanpa Info di luar) -->
+                <button class="btn-game-lain" onclick="openModal('modal-game-lain')">
+                    🎮 GAME LAINNYA
+                </button>
 
             </div>
             <button class="btn-back" onclick="switchPage('page-main')">⬅ Kembali ke Menu</button>
+        </div>
+    </div>
+
+    <!-- ================= MODAL GAME LAINNYA (DENGAN TOMBOL ? DI DALAM) ================= -->
+    <div class="modal-overlay" id="modal-game-lain">
+        <div class="modal-content modal-game-lain-content">
+            <span class="close-btn" onclick="closeModal('modal-game-lain')">&times;</span>
+            <h2 class="modal-title">🎮 Pilih Game Lainnya</h2>
+            
+            <div class="dev-note">
+                ⚠️ Game-game di bawah ini masih dalam tahap pengembangan.
+            </div>
+
+            <!-- Family 100 + Tombol Info -->
+            <div style="display:flex; gap:10px; margin-bottom:10px;">
+                <button class="game-card-modal family-card" style="margin-bottom:0; flex:1;" onclick="window.location.href='family-100.html'">
+                    <span>FAMILY 100</span> <span>💯</span>
+                </button>
+                <!-- TOMBOL ? KHUSUS FAMILY 100 -->
+                <button class="btn-info-modal" onclick="openModal('modal-cara-lain')">?</button>
+            </div>
+
+            <!-- More Games -->
+            <div class="game-card-modal more-card">
+                <span>🔒 MORE GAMES (SEGERA HADIR)</span>
+            </div>
         </div>
     </div>
 
@@ -289,26 +331,6 @@
         </div>
     </div>
 
-    <!-- ================= MODAL GAME LAINNYA (DAFTAR) ================= -->
-    <div class="modal-overlay" id="modal-game-lain">
-        <div class="modal-content modal-game-lain-content">
-            <span class="close-btn" onclick="closeModal('modal-game-lain')">&times;</span>
-            <h2 class="modal-title">🎮 Pilih Game Lainnya</h2>
-            
-            <div class="dev-note">
-                ⚠️ Game-game di bawah ini masih dalam tahap pengembangan.
-            </div>
-
-            <button class="game-card-modal family-card" onclick="window.location.href='family-100.html'">
-                <span>FAMILY 100</span> <span>💯</span>
-            </button>
-
-            <div class="game-card-modal more-card">
-                <span>🔒 MORE GAMES (SEGERA HADIR)</span>
-            </div>
-        </div>
-    </div>
-
     <!-- ================= MODAL CP/TP ================= -->
     <div class="modal-overlay" id="modal-cptp">
         <div class="modal-content modal-long-content">
@@ -332,18 +354,26 @@
         </div>
     </div>
 
-    <!-- Pop-up Kreator -->
+    <!-- ================= MODAL KREATOR ================= -->
     <div class="modal-overlay" id="creator-modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('creator-modal')">&times;</span>
             <h2 class="modal-title">Tentang Kreator</h2>
-            <div class="creator-info" style="font-size:1.2rem; margin-bottom:20px; line-height:1.5;">
-                <p><b>Naztarbaja</b></p>
-                <p style="font-size: 1rem; color: #666; margin-top: 5px;">(Deskripsi kelompok di sini)</p>
-            </div>
-            <div style="display:flex; flex-direction:column; gap:10px;">
-                <a href="#" style="text-decoration:none; color:#1b5e20; background:#e8f5e9; padding:10px; border-radius:5px; border:2px solid #66bb6a;"><span>📸</span> @.naztarbaja</a>
-                <a href="#" style="text-decoration:none; color:#1b5e20; background:#e8f5e9; padding:10px; border-radius:5px; border:2px solid #66bb6a;"><span>🎵</span> @.naztarbaja</a>
+            <div class="modal-text" style="text-align:center;">
+                <p style="margin-bottom: 15px;">Website <b>Embriological</b> ini dikembangkan oleh:</p>
+                
+                <ul class="creator-list">
+                    <li>Nazwa</li>
+                    <li>Maria Rosa Klarista</li>
+                    <li>Salsabila Mayesha Putri</li>
+                    <li>Rahma Fitri Yanti</li>
+                    <li>Gustian Radja Pratama</li>
+                </ul>
+
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                    <a href="#" style="text-decoration:none; color:#1b5e20; background:#e8f5e9; padding:10px; border-radius:5px; border:2px solid #66bb6a; font-weight:bold;"><span>📸</span> @.naztarbaja</a>
+                    <a href="#" style="text-decoration:none; color:#1b5e20; background:#e8f5e9; padding:10px; border-radius:5px; border:2px solid #66bb6a; font-weight:bold;"><span>🎵</span> @.naztarbaja</a>
+                </div>
             </div>
         </div>
     </div>
@@ -357,6 +387,8 @@
 
         // Fungsi Buka/Tutup Modal Universal
         function openModal(modalId) {
+            // Tutup modal lain dulu jika sedang terbuka (opsional)
+            // document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
             document.getElementById(modalId).classList.add('active');
         }
         function closeModal(modalId) {
