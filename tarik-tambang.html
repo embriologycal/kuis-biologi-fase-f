@@ -60,30 +60,34 @@
         .btn-start:hover { background-color: #fb8c00; transform: translateY(-2px); box-shadow: 0 6px 0 #e65100; }
         .btn-start:active { transform: translateY(4px); box-shadow: none; }
 
-        /* ================= DESAIN GAME ================= */
+        /* ================= DESAIN GAME (DIPERBAIKI) ================= */
         .game-container-tt {
-            width: 95%; max-width: 1200px; height: 95vh; display: flex; flex-direction: column; z-index: 1; position: relative;
+            width: 95%; max-width: 1200px; height: 95vh; display: flex; flex-direction: column; 
+            gap: 15px; z-index: 1; position: relative; padding-top: 40px; /* Jarak untuk timer */
         }
         .timer-display {
-            position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+            position: absolute; top: 0; left: 50%; transform: translateX(-50%);
             font-family: 'Permanent Marker', cursive; font-size: 3rem; color: #d32f2f;
             background-color: rgba(255, 255, 255, 0.95); padding: 5px 30px; border-radius: 20px;
             border: 3px solid #d32f2f; box-shadow: 0 4px 0 #b71c1c; z-index: 20;
         }
+
+        /* Area Tarik Tambang (Lebih Fleksibel) */
         .tug-of-war-area {
-            width: 100%; height: 220px; display: flex; flex-direction: column; justify-content: flex-end;
+            width: 100%; height: 160px; /* Dikurangi sedikit agar soal dapat ruang */
+            display: flex; flex-direction: column; justify-content: center;
             position: relative; border: 4px solid #006064; border-radius: 20px;
-            background-color: #e0f7fa; margin-top: 50px; margin-bottom: 20px; overflow: hidden;
+            background-color: #e0f7fa; overflow: hidden; flex-shrink: 0;
         }
         .center-line {
             position: absolute; top: 0; bottom: 0; left: 50%; width: 4px;
             background-color: rgba(0,0,0,0.2); border-right: 2px dashed #333; transform: translateX(-50%); z-index: 1;
         }
 
+        /* Tali DNA */
         .rope-container {
-            position: absolute; bottom: 45px;
-            left: 0; width: 100%; height: 60px;
-            display: flex; align-items: center; justify-content: center;
+            position: absolute; top: 50%; left: 0; width: 100%; height: 60px;
+            transform: translateY(-50%); display: flex; align-items: center; justify-content: center;
             z-index: 2; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
         .svg-rope { width: 100%; height: 100%; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3)); }
@@ -94,17 +98,19 @@
             box-shadow: 0 0 10px rgba(0,0,0,0.4);
         }
 
+        /* Karakter */
         .team-wrapper {
-            position: absolute; bottom: 50px;
+            position: absolute; top: 50%;
             width: 50%; display: flex; flex-direction: column;
             align-items: center; justify-content: center; z-index: 10; 
             transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform: translateY(-50%); /* Pusatkan secara vertikal */
         }
         .team-a-wrapper { left: 0; padding-right: 25%; } 
         .team-b-wrapper { right: 0; padding-left: 25%; } 
         .team-name-badge {
             font-size: 1.1rem; font-weight: bold; padding: 4px 15px; border-radius: 10px;
-            color: white; margin-bottom: 0px; z-index: 4; white-space: nowrap;
+            color: white; margin-bottom: -10px; z-index: 4; white-space: nowrap;
             box-shadow: 0 2px 0 rgba(0,0,0,0.3);
         }
         .team-a-badge { background-color: #d32f2f; }
@@ -116,19 +122,33 @@
         .practitioners span { margin: 0 -8px; }
         @keyframes wiggle { 0% { transform: rotate(-3deg); } 100% { transform: rotate(3deg); } }
 
-        .quiz-area { display: flex; width: 100%; justify-content: space-between; padding: 0 10px; gap: 20px; z-index: 5; }
-        .quiz-column { display: flex; flex-direction: column; width: 48%; gap: 10px; }
+        /* Area Soal & Jawaban (Flexbox) */
+        .quiz-area { 
+            display: flex; width: 100%; justify-content: space-between; gap: 20px; 
+            flex: 1; /* Mengisi sisa ruang */
+        }
+        .quiz-column { 
+            display: flex; flex-direction: column; width: 48%; gap: 10px; height: 100%;
+        }
+        
+        /* Kotak Soal Adaptif */
         .question-box {
             background-color: white; border: 3px solid #333; border-radius: 15px;
             padding: 15px; font-size: 1.3rem; font-weight: bold; text-align: center;
-            box-shadow: 0 4px 0 #999; min-height: 80px; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 0 #999; 
+            min-height: 90px; /* Tinggi minimum */
+            flex-grow: 1; /* Akan memanjang mengikuti tinggi kolom */
+            display: flex; align-items: center; justify-content: center;
         }
         .q-a-box { border-color: #d32f2f; box-shadow: 0 4px 0 #b71c1c; }
         .q-b-box { border-color: #1976d2; box-shadow: 0 4px 0 #0d47a1; }
+
+        /* Tombol Jawaban */
         .answer-btn {
             padding: 12px 15px; font-family: 'Patrick Hand', cursive; font-size: 1.2rem; font-weight: bold;
             background-color: #fff; border: 3px solid #333; border-radius: 10px; cursor: pointer;
             text-align: left; transition: all 0.2s; box-shadow: 0 4px 0 #999;
+            flex-shrink: 0;
         }
         .answer-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #999; }
         .answer-btn:active { transform: translateY(2px); box-shadow: none; }
@@ -140,10 +160,10 @@
         .answer-btn.wrong { background-color: #f44336 !important; color: white; border-color: #c62828 !important; }
 
         .btn-end-game {
-            align-self: center; margin-top: 10px; padding: 5px 15px;
+            align-self: center; margin-top: 5px; padding: 5px 15px;
             font-family: 'Patrick Hand', cursive; font-size: 1rem; font-weight: bold;
             color: #666; background: none; border: none; cursor: pointer; text-decoration: underline;
-            transition: color 0.2s;
+            transition: color 0.2s; flex-shrink: 0;
         }
         .btn-end-game:hover { color: #d32f2f; }
 
@@ -244,6 +264,7 @@
                 </div>
             </div>
 
+            <!-- Area Soal & Jawaban (Flexbox) -->
             <div class="quiz-area">
                 <div class="quiz-column">
                     <div class="question-box q-a-box" id="question-a">Memuat soal...</div>
@@ -314,14 +335,10 @@
 
         let daftarSoal = [];
 
-        // Fungsi Mengacak Pilihan Jawaban
         function siapkanSoal() {
             daftarSoal = rawSoal.map(q => {
-                // Gabungkan jawaban benar dan salah
                 let pilihan = [q.benar, ...q.salah];
-                // Acak pilihan
                 pilihan = shuffleArray(pilihan);
-                // Cari index jawaban yang benar setelah diacak
                 let indexBenar = pilihan.indexOf(q.benar);
                 
                 return {
@@ -330,7 +347,6 @@
                     jawaban: indexBenar
                 };
             });
-            // Acak urutan soal
             daftarSoal = shuffleArray(daftarSoal);
         }
 
@@ -365,7 +381,6 @@
             ropePosition = 0; scoreA = 0; scoreB = 0; wrongA = 0; wrongB = 0; streakA = 0; streakB = 0;
             updateRopeVisual();
             
-            // Siapkan soal & Acak
             siapkanSoal();
 
             if (daftarSoal.length > 0) {
