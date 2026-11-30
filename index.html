@@ -79,10 +79,8 @@
             font-size: 1.3rem; font-weight: bold; letter-spacing: 2px; white-space: nowrap;
         }
 
-        /* Baris Tombol Game + Info */
         .game-row { display: flex; align-items: stretch; gap: 15px; width: 100%; }
 
-        /* Tombol Tarik Tambang */
         .btn-tarik {
             display: flex; align-items: center; justify-content: center; gap: 20px; flex: 1; padding: 25px;
             font-family: 'Permanent Marker', cursive; font-size: 2.2rem; background-color: #fff;
@@ -92,7 +90,6 @@
         .btn-tarik:hover { background-color: #ffebee; transform: scale(1.02) translateY(-3px); box-shadow: 0px 8px 0px #d32f2f; border-style: solid; }
         .btn-tarik:active { transform: translateY(2px); box-shadow: none; }
 
-        /* Tombol Game Lainnya (Sekarang Full Width tanpa ? di luar) */
         .btn-game-lain {
             display: flex; align-items: center; justify-content: center; gap: 15px; width: 100%; padding: 20px;
             font-family: 'Patrick Hand', cursive; font-size: 1.8rem; font-weight: bold; background-color: #fff;
@@ -102,7 +99,6 @@
         .btn-game-lain:hover { background-color: #f3e5f5; transform: scale(1.02); box-shadow: 0px 5px 0px #6a1b9a; }
         .btn-game-lain:active { transform: translateY(2px); box-shadow: none; }
 
-        /* Tombol Info Kecil (Hanya untuk Tarik Tambang) */
         .btn-info {
             width: 60px; background-color: #fff; border-radius: 15px;
             font-size: 2rem; cursor: pointer; display: flex; justify-content: center; align-items: center;
@@ -156,7 +152,6 @@
         }
         .game-card-modal.more-card:hover { transform: none; background-color: #f5f5f5; }
 
-        /* Tombol Info Kecil di Dalam Modal Game Lainnya */
         .btn-info-modal {
             display: inline-flex; justify-content: center; align-items: center;
             width: 30px; height: 30px; border-radius: 50%;
@@ -183,7 +178,7 @@
         /* --- MODAL KREATOR --- */
         .creator-list {
             list-style-type: none; padding: 0; margin-bottom: 20px;
-            text-align: left; background-color: #f5f5f5; border-radius: 10px;
+            text-align: center; background-color: #f5f5f5; border-radius: 10px;
             padding: 15px; border: 2px solid #ccc;
         }
         .creator-list li {
@@ -226,7 +221,6 @@
         <div class="container-pilih">
             <div class="pilih-box">
                 
-                <!-- Baris Tarik Tambang + Info (Di Luar) -->
                 <div class="game-row">
                     <button class="btn-tarik" onclick="window.location.href='tarik-tambang.html'">
                         <span>🪢</span> TARIK TAMBANG <span>🪢</span>
@@ -234,7 +228,6 @@
                     <button class="btn-info tt-info" onclick="openModal('modal-cara-tt')">?</button>
                 </div>
 
-                <!-- Tombol Game Lainnya (Full Width, tanpa Info di luar) -->
                 <button class="btn-game-lain" onclick="openModal('modal-game-lain')">
                     🎮 GAME LAINNYA
                 </button>
@@ -244,7 +237,7 @@
         </div>
     </div>
 
-    <!-- ================= MODAL GAME LAINNYA (DENGAN TOMBOL ? DI DALAM) ================= -->
+    <!-- ================= MODAL GAME LAINNYA ================= -->
     <div class="modal-overlay" id="modal-game-lain">
         <div class="modal-content modal-game-lain-content">
             <span class="close-btn" onclick="closeModal('modal-game-lain')">&times;</span>
@@ -254,16 +247,13 @@
                 ⚠️ Game-game di bawah ini masih dalam tahap pengembangan.
             </div>
 
-            <!-- Family 100 + Tombol Info -->
             <div style="display:flex; gap:10px; margin-bottom:10px;">
                 <button class="game-card-modal family-card" style="margin-bottom:0; flex:1;" onclick="window.location.href='family-100.html'">
                     <span>FAMILY 100</span> <span>💯</span>
                 </button>
-                <!-- TOMBOL ? KHUSUS FAMILY 100 -->
                 <button class="btn-info-modal" onclick="openModal('modal-cara-lain')">?</button>
             </div>
 
-            <!-- More Games -->
             <div class="game-card-modal more-card">
                 <span>🔒 MORE GAMES (SEGERA HADIR)</span>
             </div>
@@ -354,7 +344,7 @@
         </div>
     </div>
 
-    <!-- ================= MODAL KREATOR ================= -->
+    <!-- ================= MODAL KREATOR (HANYA NAMA) ================= -->
     <div class="modal-overlay" id="creator-modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('creator-modal')">&times;</span>
@@ -369,11 +359,6 @@
                     <li>Rahma Fitri Yanti</li>
                     <li>Gustian Radja Pratama</li>
                 </ul>
-
-                <div style="display:flex; flex-direction:column; gap:10px;">
-                    <a href="#" style="text-decoration:none; color:#1b5e20; background:#e8f5e9; padding:10px; border-radius:5px; border:2px solid #66bb6a; font-weight:bold;"><span>📸</span> @.naztarbaja</a>
-                    <a href="#" style="text-decoration:none; color:#1b5e20; background:#e8f5e9; padding:10px; border-radius:5px; border:2px solid #66bb6a; font-weight:bold;"><span>🎵</span> @.naztarbaja</a>
-                </div>
             </div>
         </div>
     </div>
@@ -385,31 +370,25 @@
             document.getElementById(pageId).classList.add('active');
         }
 
-        // Fungsi Buka/Tutup Modal Universal
         function openModal(modalId) {
-            // Tutup modal lain dulu jika sedang terbuka (opsional)
-            // document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
             document.getElementById(modalId).classList.add('active');
         }
         function closeModal(modalId) {
             document.getElementById(modalId).classList.remove('active');
         }
         
-        // Menutup modal jika area luar diklik
         window.addEventListener('click', function(e) {
             if (e.target.classList.contains('modal-overlay')) {
                 e.target.classList.remove('active');
             }
         });
 
-        // Logika Buka/Tutup Kreator
         const creatorModal = document.getElementById('creator-modal');
         document.getElementById('open-creator').addEventListener('click', (e) => { 
             e.stopPropagation(); 
             creatorModal.classList.add('active'); 
         });
 
-        // Musik
         const muteBtn = document.getElementById('mute-btn');
         const bgMusic = document.getElementById('bg-music');
         
