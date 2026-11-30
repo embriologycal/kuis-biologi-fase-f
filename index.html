@@ -66,7 +66,7 @@
         .btn-play::after { background-color: #ab47bc; }
         .btn-play:hover { background-color: #e1bee7; box-shadow: 3px 3px 0px #6a1b9a; }
 
-        /* --- DESAIN HALAMAN PILIH PERMAINAN (2 TOMBOL) --- */
+        /* --- DESAIN HALAMAN PILIH PERMAINAN --- */
         .container-pilih { width: 90%; max-width: 600px; display: flex; flex-direction: column; align-items: center; z-index: 1; padding: 20px;}
         .pilih-box {
             border: 5px solid #1b5e20; border-radius: 30px; background-color: rgba(255, 255, 255, 0.95);
@@ -137,6 +137,13 @@
         /* Tombol khusus Family 100 */
         .game-card-modal.family-card { border-color: #1976d2; color: #1976d2; }
         .game-card-modal.family-card:hover { background-color: #e3f2fd; }
+
+        /* Tombol More Games (Terkunci) */
+        .game-card-modal.more-card {
+            border-color: #b0bec5; color: #90a4ae; background-color: #f5f5f5;
+            cursor: not-allowed; justify-content: center; font-style: italic;
+        }
+        .game-card-modal.more-card:hover { transform: none; background-color: #f5f5f5; }
     </style>
 </head>
 <body>
@@ -172,12 +179,10 @@
         <div class="container-pilih">
             <div class="pilih-box">
                 
-                <!-- Tombol Tarik Tambang -->
                 <button class="btn-tarik" onclick="window.location.href='tarik-tambang.html'">
                     <span>🪢</span> TARIK TAMBANG <span>🪢</span>
                 </button>
 
-                <!-- Tombol Game Lainnya (Membuka Modal) -->
                 <button class="btn-game-lain" onclick="openOtherGames()">
                     🎮 GAME LAINNYA
                 </button>
@@ -194,7 +199,7 @@
             <h2 class="modal-title">🎮 Pilih Game Lainnya</h2>
             
             <div class="dev-note">
-                ⚠️ Game-game di bawah ini masih dalam tahap pengembangan.
+                ⚠️ Game lainnya masih dalam tahap pengembangan.
             </div>
 
             <!-- Family 100 -->
@@ -202,13 +207,10 @@
                 <span>FAMILY 100</span> <span>💯</span>
             </button>
 
-            <!-- Game Lain (Dummy) -->
-            <button class="game-card-modal" onclick="alert('Segera hadir!')">
-                <span>KUIS TEBAK GAMBAR</span> <span>🖼️</span>
-            </button>
-            <button class="game-card-modal" onclick="alert('Segera hadir!')">
-                <span>ULAR TANGGA KUIS</span> <span>🎲</span>
-            </button>
+            <!-- More Games (Terkunci) -->
+            <div class="game-card-modal more-card">
+                <span>🔒 MORE GAMES (SEGERA HADIR)</span>
+            </div>
         </div>
     </div>
 
