@@ -621,6 +621,7 @@
     <!-- AUDIO ELEMENTS -->
     <audio id="audio-lagu1" loop><source src="lagu1.mp3" type="audio/mpeg"></audio>
     <audio id="audio-lagu2" loop><source src="lagu2.mp3" type="audio/mpeg"></audio>
+    <audio id="audio-lagu3" loop><source src="lagu3.mp3" type="audio/mpeg"></audio>
 
     <script>
         // ==========================================
@@ -629,19 +630,23 @@
         let laguTerpilih = 0; 
         const audio1 = document.getElementById('audio-lagu1');
         const audio2 = document.getElementById('audio-lagu2');
+        const audio3 = document.getElementById('audio-lagu3'); // Lagu Kemenangan
+
+        // Event listener untuk memastikan lagu mengulang (Loop)
+        audio1.addEventListener('ended', function() { this.currentTime = 0; this.play(); });
+        audio2.addEventListener('ended', function() { this.currentTime = 0; this.play(); });
+        audio3.addEventListener('ended', function() { this.currentTime = 0; this.play(); });
 
         function selectMusic(pilihan, btnElement) {
             laguTerpilih = pilihan;
             
-            // Highlight tombol
             document.querySelectorAll('.music-btn').forEach(btn => btn.classList.remove('selected'));
             btnElement.classList.add('selected');
 
-            // Hentikan semua lagu terlebih dahulu
             audio1.pause(); audio1.currentTime = 0;
             audio2.pause(); audio2.currentTime = 0;
+            audio3.pause(); audio3.currentTime = 0;
 
-            // Mainkan preview lagu yang dipilih dengan volume normal (100%)
             if (laguTerpilih === 1) {
                 audio1.volume = 1.0;
                 audio1.play().catch(e => console.log(e));
@@ -654,6 +659,7 @@
         function putarLagu() {
             audio1.pause(); audio1.currentTime = 0;
             audio2.pause(); audio2.currentTime = 0;
+            audio3.pause(); audio3.currentTime = 0;
 
             audio1.volume = 1.0;
             audio2.volume = 1.0;
@@ -665,6 +671,14 @@
         function stopLagu() {
             audio1.pause(); audio1.currentTime = 0;
             audio2.pause(); audio2.currentTime = 0;
+            audio3.pause(); audio3.currentTime = 0;
+        }
+
+        function putarLaguKemenangan() {
+            audio1.pause();
+            audio2.pause();
+            audio3.currentTime = 0;
+            audio3.play().catch(e => console.log(e));
         }
 
         // ==========================================
@@ -745,7 +759,6 @@
             switchPage('page-tt-game');
             startTimer(customTime);
             
-            // Mulai Lagu
             putarLagu();
         }
 
@@ -865,6 +878,9 @@
             document.getElementById('stat-wrong-b').innerText = wrongB;
 
             document.getElementById('modal-winner').classList.add('active');
+
+            // --- PUTAR LAGU KEMENANGAN DI SINI ---
+            putarLaguKemenangan();
         }
 
         function endGameTT() {
