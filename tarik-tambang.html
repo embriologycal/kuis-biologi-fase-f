@@ -621,7 +621,8 @@
     <!-- AUDIO ELEMENTS -->
     <audio id="audio-lagu1" loop><source src="lagu1.mp3" type="audio/mpeg"></audio>
     <audio id="audio-lagu2" loop><source src="lagu2.mp3" type="audio/mpeg"></audio>
-    <audio id="audio-lagu3" loop><source src="lagu3.mp3" type="audio/mpeg"></audio>
+    <!-- Lagu 3 tidak di-loop -->
+    <audio id="audio-lagu3"><source src="lagu3.mp3" type="audio/mpeg"></audio>
 
     <script>
         // ==========================================
@@ -630,12 +631,12 @@
         let laguTerpilih = 0; 
         const audio1 = document.getElementById('audio-lagu1');
         const audio2 = document.getElementById('audio-lagu2');
-        const audio3 = document.getElementById('audio-lagu3'); // Lagu Kemenangan
+        const audio3 = document.getElementById('audio-lagu3'); 
+        let timeoutLagu3;
 
-        // Event listener untuk memastikan lagu mengulang (Loop)
+        // Event listener untuk loop lagu 1 & 2
         audio1.addEventListener('ended', function() { this.currentTime = 0; this.play(); });
         audio2.addEventListener('ended', function() { this.currentTime = 0; this.play(); });
-        audio3.addEventListener('ended', function() { this.currentTime = 0; this.play(); });
 
         function selectMusic(pilihan, btnElement) {
             laguTerpilih = pilihan;
@@ -672,6 +673,7 @@
             audio1.pause(); audio1.currentTime = 0;
             audio2.pause(); audio2.currentTime = 0;
             audio3.pause(); audio3.currentTime = 0;
+            clearTimeout(timeoutLagu3);
         }
 
         function putarLaguKemenangan() {
@@ -679,6 +681,13 @@
             audio2.pause();
             audio3.currentTime = 0;
             audio3.play().catch(e => console.log(e));
+
+            // Hentikan lagu 3 setelah 9 detik (9000 ms)
+            clearTimeout(timeoutLagu3);
+            timeoutLagu3 = setTimeout(() => {
+                audio3.pause();
+                audio3.currentTime = 0;
+            }, 9000);
         }
 
         // ==========================================
@@ -879,7 +888,7 @@
 
             document.getElementById('modal-winner').classList.add('active');
 
-            // --- PUTAR LAGU KEMENANGAN DI SINI ---
+            // Putar Lagu Kemenangan (hanya 9 detik)
             putarLaguKemenangan();
         }
 
