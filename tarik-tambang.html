@@ -624,21 +624,43 @@
 
     <script>
         // ==========================================
-        // LOGIKA MUSIK
+        // LOGIKA MUSIK & PREVIEW
         // ==========================================
         let laguTerpilih = 0; 
         const audio1 = document.getElementById('audio-lagu1');
         const audio2 = document.getElementById('audio-lagu2');
 
+        // Set volume untuk preview (30% dari volume maksimal)
+        const previewVolume = 0.3;
+
         function selectMusic(pilihan, btnElement) {
             laguTerpilih = pilihan;
+            
+            // Highlight tombol
             document.querySelectorAll('.music-btn').forEach(btn => btn.classList.remove('selected'));
             btnElement.classList.add('selected');
+
+            // Hentikan semua lagu terlebih dahulu
+            audio1.pause(); audio1.currentTime = 0;
+            audio2.pause(); audio2.currentTime = 0;
+
+            // Mainkan preview lagu yang dipilih dengan volume kecil
+            if (laguTerpilih === 1) {
+                audio1.volume = previewVolume;
+                audio1.play().catch(e => console.log(e));
+            } else if (laguTerpilih === 2) {
+                audio2.volume = previewVolume;
+                audio2.play().catch(e => console.log(e));
+            }
         }
 
         function putarLagu() {
             audio1.pause(); audio1.currentTime = 0;
             audio2.pause(); audio2.currentTime = 0;
+
+            // Saat game dimulai, volume dikembalikan ke 100%
+            audio1.volume = 1.0;
+            audio2.volume = 1.0;
 
             if (laguTerpilih === 1) audio1.play().catch(e => console.log(e));
             if (laguTerpilih === 2) audio2.play().catch(e => console.log(e));
@@ -727,7 +749,7 @@
             switchPage('page-tt-game');
             startTimer(customTime);
             
-            // Mulai Lagu
+            // Mulai Lagu (Volume Penuh)
             putarLagu();
         }
 
