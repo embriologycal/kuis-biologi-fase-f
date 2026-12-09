@@ -741,7 +741,7 @@
         </div>
     </div>
 
-    <!-- ================= MODAL CARA BERMAIN TARIK TAMBANG (REVISI STREAK 8) ================= -->
+    <!-- ================= MODAL CARA BERMAIN TARIK TAMBANG ================= -->
     <div class="modal-overlay" id="modal-cara-tt">
         <div class="modal-content modal-long-content" style="border-color:#d32f2f; box-shadow: 8px 8px 0px #ef5350;">
             <span class="close-btn" onclick="closeModal('modal-cara-tt')">&times;</span>
@@ -752,7 +752,7 @@
                     <li><b>Pembagian Tim:</b> Peserta dibagi menjadi 2 kelompok besar (Tim Merah dan Tim Biru).</li>
                     <li><b>Posisi:</b> Setiap kelompok berbaris memanjang di sisi kanan atau kiri layar.</li>
                     <li><b>Media:</b> Permainan dapat dimainkan di Smart TV atau Laptop (menyesuaikan kondisi di kelas).</li>
-                    <li><b>Pengaturan:</b> Guru memasukkan nama tim, mengatur durasi waktu permainan, dan memilih lagu latar untuk memeriahkan suasana.</li>
+                    <li><b>Pengaturan:</b> Guru memasukkan nama tim, mengatur durasi waktu permainan, memilih lagu latar, dan menentukan <b>Target Streak Kemenangan</b> (5, 6, 7, 8, 9, atau 10).</li>
                 </ul>
 
                 <div class="section-title" style="color:#d32f2f;">2. Alur Permainan</div>
@@ -767,13 +767,17 @@
                 <ul class="custom-list" style="margin-bottom: 15px;">
                     <li>Setiap jawaban yang <b>BENAR</b> akan menarik tali ke arah tim dan menambah skor poin.</li>
                     <li>Setiap jawaban yang <b>SALAH</b> akan membuat tali tertarik ke arah tim lawan.</li>
-                    <li><b>Menang Kilat (Streak 8):</b> Apabila ada salah satu tim yang berhasil menjawab <b>8 soal secara berturut-turut tanpa pernah salah</b>, permainan akan <b>otomatis berhenti</b> dan tim tersebut langsung dinyatakan sebagai pemenang. <br><i>*Catatan: Hitungan streak harus dimulai dari 0. Jika tim sudah menjawab salah, hitungan streak akan di-reset dari awal.*</i></li>
-                    <li><b>Waktu Habis / Soal Habis:</b> Jika waktu bermain atau bank soal sudah habis sebelum ada yang mencapai 8 streak, maka pemenangnya ditentukan oleh <b>jumlah jawaban benar terbanyak</b>.</li>
+                    <li><b>Menang Kilat (Streak):</b> 
+                        <br>- Jika Guru mengatur Target Streak (misal 6), maka tim yang berhasil menjawab <b>6 soal secara berturut-turut tanpa pernah salah</b> akan <b>otomatis menang</b> dan permainan langsung berhenti.
+                        <br>- <i>Catatan:</i> Hitungan streak harus dimulai dari 0. Jika tim sudah menjawab salah, hitungan streak akan di-reset dari awal.
+                        <br>- Jika Guru memilih <b>"Tanpa Streak"</b>, tidak ada batas streak. Permainan akan berjalan terus sampai waktu atau soal habis.
+                    </li>
+                    <li><b>Waktu Habis / Soal Habis:</b> Jika waktu bermain atau bank soal sudah habis sebelum ada yang mencapai target streak (atau jika mode "Tanpa Streak" dipilih), maka pemenangnya ditentukan oleh <b>jumlah jawaban benar terbanyak</b>.</li>
                 </ul>
 
                 <div class="section-title" style="color:#d32f2f;">4. Kustomisasi Guru</div>
                 <div class="section-text" style="color:#333;">
-                    <b>Aturan sangat fleksibel dan dapat dikreasikan oleh guru.</b> Guru dapat memodifikasi aturan ini sesuai dengan kebutuhan kelas. Contohnya: mengubah durasi waktu, membebaskan murid untuk berdiskusi dengan kelompoknya sebelum menjawab, atau mengubah target streak kemenangan.
+                    <b>Aturan sangat fleksibel dan dapat dikreasikan oleh guru.</b> Guru dapat memodifikasi aturan ini sesuai dengan kebutuhan kelas (misalnya: membebaskan murid untuk berdiskusi dengan kelompoknya sebelum menjawab, atau mengubah target streak kemenangan).
                 </div>
             </div>
         </div>
@@ -817,7 +821,7 @@
         </div>
     </div>
 
-    <!-- ================= MODAL KREATOR (HANYA NAMA) ================= -->
+    <!-- ================= MODAL KREATOR ================= -->
     <div class="modal-overlay" id="creator-modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('creator-modal')">&times;</span>
