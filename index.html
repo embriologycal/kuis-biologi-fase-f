@@ -6,192 +6,645 @@
     <title>Mari Belajar - Fase F</title>
     <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Permanent+Marker&display=swap" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+        }
+        
         body {
             background-color: #eef7ee; 
             font-family: 'Patrick Hand', cursive;
-            display: flex; justify-content: center; align-items: center;
-            min-height: 100vh; color: #1a2e1a; overflow: hidden; position: relative;
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            min-height: 100vh; 
+            color: #1a2e1a; 
+            overflow: hidden; 
+            position: relative;
         }
         
         /* Latar Belakang Biologi */
         .bio-background {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            z-index: -1; overflow: hidden; opacity: 0.1;
-            font-family: 'Permanent Marker', cursive; font-size: 3rem; color: #2e7d32; pointer-events: none;
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%;
+            z-index: -1; 
+            overflow: hidden; 
+            opacity: 0.1;
+            font-family: 'Permanent Marker', cursive; 
+            font-size: 3rem; 
+            color: #2e7d32; 
+            pointer-events: none;
         }
-        .floating-element { position: absolute; animation: float 10s infinite ease-in-out alternate; }
-        @keyframes float { 0% { transform: translateY(0) rotate(0deg); } 100% { transform: translateY(-30px) rotate(15deg); } }
-        .el-1 { top: 10%; left: 10%; } .el-2 { top: 20%; right: 15%; animation-delay: 2s; }
-        .el-3 { bottom: 15%; left: 15%; animation-delay: 1s; } .el-4 { bottom: 25%; right: 10%; animation-delay: 3s; }
+        
+        .floating-element { 
+            position: absolute; 
+            animation: float 10s infinite ease-in-out alternate; 
+        }
+        
+        @keyframes float { 
+            0% { transform: translateY(0) rotate(0deg); } 
+            100% { transform: translateY(-30px) rotate(15deg); } 
+        }
+        
+        .el-1 { top: 10%; left: 10%; } 
+        .el-2 { top: 20%; right: 15%; animation-delay: 2s; }
+        .el-3 { bottom: 15%; left: 15%; animation-delay: 1s; } 
+        .el-4 { bottom: 25%; right: 10%; animation-delay: 3s; }
 
         /* Header Kontrol */
-        .top-controls { position: absolute; top: 20px; right: 20px; display: flex; gap: 10px; z-index: 10; }
-        .icon-btn {
-            background-color: white; border: 3px solid #1b5e20; border-radius: 50%; 
-            width: 50px; height: 50px; font-size: 1.5rem; cursor: pointer;
-            display: flex; justify-content: center; align-items: center;
-            box-shadow: 2px 2px 0px #81c784; transition: all 0.2s ease;
+        .top-controls { 
+            position: absolute; 
+            top: 20px; 
+            right: 20px; 
+            display: flex; 
+            gap: 10px; 
+            z-index: 10; 
         }
-        .icon-btn:hover { background-color: #e8f5e9; transform: translateY(-2px); }
+        
+        .icon-btn {
+            background-color: white; 
+            border: 3px solid #1b5e20; 
+            border-radius: 50%; 
+            width: 50px; 
+            height: 50px; 
+            font-size: 1.5rem; 
+            cursor: pointer;
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            box-shadow: 2px 2px 0px #81c784; 
+            transition: all 0.2s ease;
+        }
+        
+        .icon-btn:hover { 
+            background-color: #e8f5e9; 
+            transform: translateY(-2px); 
+        }
 
         /* Kontainer Halaman */
-        .page-section { display: none; width: 100%; justify-content: center; align-items: center; height: 100vh; overflow-y: auto; }
-        .page-section.active { display: flex; animation: fadeIn 0.5s ease; }
-        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        .page-section { 
+            display: none; 
+            width: 100%; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            overflow-y: auto; 
+        }
+        
+        .page-section.active { 
+            display: flex; 
+            animation: fadeIn 0.5s ease; 
+        }
+        
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: scale(0.95); } 
+            to { opacity: 1; transform: scale(1); } 
+        }
 
         /* --- DESAIN MENU UTAMA --- */
-        .container-main { width: 90%; max-width: 600px; display: flex; flex-direction: column; align-items: center; z-index: 1; padding: 20px;}
-        .title-wrapper { display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 5px; width: 100%; }
-        .dna-icon { font-size: 3.5rem; animation: spin-pulse 4s infinite linear; }
-        @keyframes spin-pulse { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(10deg) scale(1.1); } 100% { transform: rotate(0deg) scale(1); } }
-        .title { font-family: 'Permanent Marker', cursive; font-size: 3.5rem; text-align: center; transform: rotate(-2deg); letter-spacing: 2px; color: #1b5e20; }
-        .subtitle { font-size: 1.5rem; margin-bottom: 25px; letter-spacing: 3px; background-color: #81c784; padding: 2px 15px; border-radius: 20px; color: #fff; font-weight: bold; }
+        .container-main { 
+            width: 90%; 
+            max-width: 600px; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            z-index: 1; 
+            padding: 20px;
+        }
+        
+        .title-wrapper { 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 15px; 
+            margin-bottom: 5px; 
+            width: 100%; 
+        }
+        
+        .dna-icon { 
+            font-size: 3.5rem; 
+            animation: spin-pulse 4s infinite linear; 
+        }
+        
+        @keyframes spin-pulse { 
+            0% { transform: rotate(0deg) scale(1); } 
+            50% { transform: rotate(10deg) scale(1.1); } 
+            100% { transform: rotate(0deg) scale(1); } 
+        }
+        
+        .title { 
+            font-family: 'Permanent Marker', cursive; 
+            font-size: 3.5rem; 
+            text-align: center; 
+            transform: rotate(-2deg); 
+            letter-spacing: 2px; 
+            color: #1b5e20; 
+        }
+        
+        .subtitle { 
+            font-size: 1.5rem; 
+            margin-bottom: 25px; 
+            letter-spacing: 3px; 
+            background-color: #81c784; 
+            padding: 2px 15px; 
+            border-radius: 20px; 
+            color: #fff; 
+            font-weight: bold; 
+        }
 
         .menu-box {
-            border: 4px solid #1b5e20; width: 100%; padding: 30px 20px;
-            display: flex; flex-direction: column; gap: 15px; border-radius: 8px;
-            background-color: rgba(255, 255, 255, 0.95); box-shadow: 6px 6px 0px #81c784; position: relative;
+            border: 4px solid #1b5e20; 
+            width: 100%; 
+            padding: 30px 20px;
+            display: flex; 
+            flex-direction: column; 
+            gap: 15px; 
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.95); 
+            box-shadow: 6px 6px 0px #81c784; 
+            position: relative;
         }
-        .btn-menu {
-            display: block; width: 100%; padding: 15px; font-family: 'Patrick Hand', cursive; font-size: 2rem; font-weight: bold;
-            background-color: #fff; border: 3px solid #1b5e20; border-radius: 5px; cursor: pointer;
-            text-align: center; text-decoration: none; color: #1b5e20; transition: all 0.1s ease; position: relative; overflow: hidden;
-        }
-        .btn-menu:hover { background-color: #e8f5e9; transform: translateY(-2px); box-shadow: 3px 3px 0px #1b5e20; }
-        .btn-menu:active { transform: translateY(2px); box-shadow: none; }
-        .btn-menu::after { content: ""; position: absolute; top: 0; left: 0; width: 5px; height: 100%; background-color: #66bb6a; }
         
-        .btn-play { border-color: #6a1b9a; color: #6a1b9a; font-size: 2.5rem; padding: 20px 15px; background-color: #f3e5f5; }
-        .btn-play::after { background-color: #ab47bc; }
-        .btn-play:hover { background-color: #e1bee7; box-shadow: 3px 3px 0px #6a1b9a; }
+        .btn-menu {
+            display: block; 
+            width: 100%; 
+            padding: 15px; 
+            font-family: 'Patrick Hand', cursive; 
+            font-size: 2rem; 
+            font-weight: bold;
+            background-color: #fff; 
+            border: 3px solid #1b5e20; 
+            border-radius: 5px; 
+            cursor: pointer;
+            text-align: center; 
+            text-decoration: none; 
+            color: #1b5e20; 
+            transition: all 0.1s ease; 
+            position: relative; 
+            overflow: hidden;
+        }
+        
+        .btn-menu:hover { 
+            background-color: #e8f5e9; 
+            transform: translateY(-2px); 
+            box-shadow: 3px 3px 0px #1b5e20; 
+        }
+        
+        .btn-menu:active { 
+            transform: translateY(2px); 
+            box-shadow: none; 
+        }
+        
+        .btn-menu::after { 
+            content: ""; 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 5px; 
+            height: 100%; 
+            background-color: #66bb6a; 
+        }
+        
+        .btn-play { 
+            border-color: #6a1b9a; 
+            color: #6a1b9a; 
+            font-size: 2.5rem; 
+            padding: 20px 15px; 
+            background-color: #f3e5f5; 
+        }
+        
+        .btn-play::after { 
+            background-color: #ab47bc; 
+        }
+        
+        .btn-play:hover { 
+            background-color: #e1bee7; 
+            box-shadow: 3px 3px 0px #6a1b9a; 
+        }
 
         /* --- DESAIN HALAMAN PILIH PERMAINAN --- */
-        .container-pilih { width: 90%; max-width: 650px; display: flex; flex-direction: column; align-items: center; z-index: 1; padding: 20px;}
-        .pilih-box {
-            border: 5px solid #1b5e20; border-radius: 30px; background-color: rgba(255, 255, 255, 0.95);
-            padding: 50px 30px 30px 30px; width: 100%; box-shadow: 10px 10px 0px #81c784;
-            position: relative; display: flex; flex-direction: column; gap: 20px; 
+        .container-pilih { 
+            width: 90%; 
+            max-width: 650px; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            z-index: 1; 
+            padding: 20px;
         }
+        
+        .pilih-box {
+            border: 5px solid #1b5e20; 
+            border-radius: 30px; 
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 50px 30px 30px 30px; 
+            width: 100%; 
+            box-shadow: 10px 10px 0px #81c784;
+            position: relative; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 20px; 
+        }
+        
         .pilih-box::before {
-            content: "🚩 PILIH PERMAINAN 🚩"; position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
-            background-color: #1b5e20; color: white; padding: 5px 30px; border-radius: 20px;
-            font-size: 1.3rem; font-weight: bold; letter-spacing: 2px; white-space: nowrap;
+            content: "🚩 PILIH PERMAINAN 🚩"; 
+            position: absolute; 
+            top: -20px; 
+            left: 50%; 
+            transform: translateX(-50%);
+            background-color: #1b5e20; 
+            color: white; 
+            padding: 5px 30px; 
+            border-radius: 20px;
+            font-size: 1.3rem; 
+            font-weight: bold; 
+            letter-spacing: 2px; 
+            white-space: nowrap;
         }
 
-        .game-row { display: flex; align-items: stretch; gap: 15px; width: 100%; }
+        .game-row { 
+            display: flex; 
+            align-items: stretch; 
+            gap: 15px; 
+            width: 100%; 
+        }
 
         .btn-tarik {
-            display: flex; align-items: center; justify-content: center; gap: 20px; flex: 1; padding: 25px;
-            font-family: 'Permanent Marker', cursive; font-size: 2.2rem; background-color: #fff;
-            border: 4px dashed #d32f2f; border-radius: 20px; cursor: pointer; text-decoration: none;
-            color: #d32f2f; transition: all 0.2s ease; position: relative; overflow: hidden;
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 20px; 
+            flex: 1; 
+            padding: 25px;
+            font-family: 'Permanent Marker', cursive; 
+            font-size: 2.2rem; 
+            background-color: #fff;
+            border: 4px dashed #d32f2f; 
+            border-radius: 20px; 
+            cursor: pointer; 
+            text-decoration: none;
+            color: #d32f2f; 
+            transition: all 0.2s ease; 
+            position: relative; 
+            overflow: hidden;
         }
-        .btn-tarik:hover { background-color: #ffebee; transform: scale(1.02) translateY(-3px); box-shadow: 0px 8px 0px #d32f2f; border-style: solid; }
-        .btn-tarik:active { transform: translateY(2px); box-shadow: none; }
+        
+        .btn-tarik:hover { 
+            background-color: #ffebee; 
+            transform: scale(1.02) translateY(-3px); 
+            box-shadow: 0px 8px 0px #d32f2f; 
+            border-style: solid; 
+        }
+        
+        .btn-tarik:active { 
+            transform: translateY(2px); 
+            box-shadow: none; 
+        }
 
         .btn-game-lain {
-            display: flex; align-items: center; justify-content: center; gap: 15px; width: 100%; padding: 20px;
-            font-family: 'Patrick Hand', cursive; font-size: 1.8rem; font-weight: bold; background-color: #fff;
-            border: 3px solid #6a1b9a; border-radius: 15px; cursor: pointer; text-decoration: none;
-            color: #6a1b9a; transition: all 0.2s ease;
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 15px; 
+            width: 100%; 
+            padding: 20px;
+            font-family: 'Patrick Hand', cursive; 
+            font-size: 1.8rem; 
+            font-weight: bold; 
+            background-color: #fff;
+            border: 3px solid #6a1b9a; 
+            border-radius: 15px; 
+            cursor: pointer; 
+            text-decoration: none;
+            color: #6a1b9a; 
+            transition: all 0.2s ease;
         }
-        .btn-game-lain:hover { background-color: #f3e5f5; transform: scale(1.02); box-shadow: 0px 5px 0px #6a1b9a; }
-        .btn-game-lain:active { transform: translateY(2px); box-shadow: none; }
+        
+        .btn-game-lain:hover { 
+            background-color: #f3e5f5; 
+            transform: scale(1.02); 
+            box-shadow: 0px 5px 0px #6a1b9a; 
+        }
+        
+        .btn-game-lain:active { 
+            transform: translateY(2px); 
+            box-shadow: none; 
+        }
 
         .btn-info {
-            width: 60px; background-color: #fff; border-radius: 15px;
-            font-size: 2rem; cursor: pointer; display: flex; justify-content: center; align-items: center;
-            transition: all 0.2s ease; box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+            width: 60px; 
+            background-color: #fff; 
+            border-radius: 15px;
+            font-size: 2rem; 
+            cursor: pointer; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            transition: all 0.2s ease; 
+            box-shadow: 0 4px 0 rgba(0,0,0,0.2);
         }
-        .btn-info.tt-info { border: 3px solid #d32f2f; color: #d32f2f; }
-        .btn-info.tt-info:hover { background-color: #ffebee; transform: translateY(-2px); box-shadow: 0 6px 0 #b71c1c; }
-        .btn-info:active { transform: translateY(3px); box-shadow: none; }
+        
+        .btn-info.tt-info { 
+            border: 3px solid #d32f2f; 
+            color: #d32f2f; 
+        }
+        
+        .btn-info.tt-info:hover { 
+            background-color: #ffebee; 
+            transform: translateY(-2px); 
+            box-shadow: 0 6px 0 #b71c1c; 
+        }
+        
+        .btn-info:active { 
+            transform: translateY(3px); 
+            box-shadow: none; 
+        }
 
         .btn-back {
-            display: inline-block; margin-top: 15px; padding: 10px 20px; font-size: 1.5rem;
-            color: #1b5e20; text-decoration: none; font-weight: bold; border-bottom: 2px solid transparent; transition: all 0.2s; cursor: pointer; background: none; border: none;
+            display: inline-block; 
+            margin-top: 15px; 
+            padding: 10px 20px; 
+            font-size: 1.5rem;
+            color: #1b5e20; 
+            text-decoration: none; 
+            font-weight: bold; 
+            border-bottom: 2px solid transparent; 
+            transition: all 0.2s; 
+            cursor: pointer; 
+            background: none; 
+            border: none;
         }
-        .btn-back:hover { border-bottom: 2px solid #1b5e20; color: #f57c00; }
+        
+        .btn-back:hover { 
+            border-bottom: 2px solid #1b5e20; 
+            color: #f57c00; 
+        }
 
         /* --- MODAL UMUM --- */
         .modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.6);
-            display: flex; justify-content: center; align-items: center; z-index: 100; opacity: 0; visibility: hidden; transition: all 0.3s ease;
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            z-index: 100; 
+            opacity: 0; 
+            visibility: hidden; 
+            transition: all 0.3s ease;
         }
-        .modal-overlay.active { opacity: 1; visibility: visible; }
+        
+        .modal-overlay.active { 
+            opacity: 1; 
+            visibility: visible; 
+        }
+        
         .modal-content {
-            background-color: #fff; border-radius: 20px; padding: 25px;
-            width: 90%; max-width: 450px; text-align: center;
-            position: relative; transform: translateY(-20px); transition: all 0.3s ease; color: #1a2e1a;
+            background-color: #fff; 
+            border-radius: 20px; 
+            padding: 25px;
+            width: 90%; 
+            max-width: 450px; 
+            text-align: center;
+            position: relative; 
+            transform: translateY(-20px); 
+            transition: all 0.3s ease; 
+            color: #1a2e1a;
         }
-        .modal-overlay.active .modal-content { transform: translateY(0); }
-        .close-btn { position: absolute; top: 10px; right: 15px; font-size: 1.5rem; cursor: pointer; color: #1b5e20; font-weight: bold; }
-        .modal-title { font-size: 2rem; color: #1b5e20; margin-bottom: 10px; font-family: 'Permanent Marker', cursive;}
-        .modal-text { font-size: 1.2rem; margin-bottom: 20px; line-height: 1.5; text-align: left; }
+        
+        .modal-overlay.active .modal-content { 
+            transform: translateY(0); 
+        }
+        
+        .close-btn { 
+            position: absolute; 
+            top: 10px; 
+            right: 15px; 
+            font-size: 1.5rem; 
+            cursor: pointer; 
+            color: #1b5e20; 
+            font-weight: bold; 
+        }
+        
+        .modal-title { 
+            font-size: 2rem; 
+            color: #1b5e20; 
+            margin-bottom: 10px; 
+            font-family: 'Permanent Marker', cursive;
+        }
+        
+        .modal-text { 
+            font-size: 1.2rem; 
+            margin-bottom: 20px; 
+            line-height: 1.5; 
+            text-align: left; 
+        }
 
         /* --- MODAL GAME LAINNYA --- */
-        .modal-game-lain-content { border: 4px solid #6a1b9a; box-shadow: 8px 8px 0px #ab47bc; max-width: 450px; }
-        .modal-game-lain-content .modal-title { color: #6a1b9a; }
+        .modal-game-lain-content { 
+            border: 4px solid #6a1b9a; 
+            box-shadow: 8px 8px 0px #ab47bc; 
+            max-width: 450px; 
+        }
+        
+        .modal-game-lain-content .modal-title { 
+            color: #6a1b9a; 
+        }
+        
         .dev-note {
-            background-color: #fff3e0; border: 2px dashed #f57c00; border-radius: 10px;
-            padding: 10px; font-size: 1rem; color: #e65100; margin-bottom: 20px; font-weight: bold;
+            background-color: #fff3e0; 
+            border: 2px dashed #f57c00; 
+            border-radius: 10px;
+            padding: 10px; 
+            font-size: 1rem; 
+            color: #e65100; 
+            margin-bottom: 20px; 
+            font-weight: bold;
         }
+        
         .game-card-modal {
-            display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 15px 20px;
-            font-family: 'Patrick Hand', cursive; font-size: 1.5rem; font-weight: bold; background-color: #fff;
-            border: 3px solid #1b5e20; border-radius: 10px; cursor: pointer; text-decoration: none;
-            color: #1b5e20; transition: all 0.2s ease; margin-bottom: 10px; position: relative;
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            width: 100%; 
+            padding: 15px 20px;
+            font-family: 'Patrick Hand', cursive; 
+            font-size: 1.5rem; 
+            font-weight: bold; 
+            background-color: #fff;
+            border: 3px solid #1b5e20; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            text-decoration: none;
+            color: #1b5e20; 
+            transition: all 0.2s ease; 
+            margin-bottom: 10px; 
+            position: relative;
         }
-        .game-card-modal:hover { background-color: #e8f5e9; transform: translateX(5px); }
-        .game-card-modal.family-card { border-color: #1976d2; color: #1976d2; }
-        .game-card-modal.family-card:hover { background-color: #e3f2fd; }
+        
+        .game-card-modal:hover { 
+            background-color: #e8f5e9; 
+            transform: translateX(5px); 
+        }
+        
+        .game-card-modal.family-card { 
+            border-color: #1976d2; 
+            color: #1976d2; 
+        }
+        
+        .game-card-modal.family-card:hover { 
+            background-color: #e3f2fd; 
+        }
+        
         .game-card-modal.more-card {
-            border-color: #b0bec5; color: #90a4ae; background-color: #f5f5f5;
-            cursor: not-allowed; justify-content: center; font-style: italic;
+            border-color: #b0bec5; 
+            color: #90a4ae; 
+            background-color: #f5f5f5;
+            cursor: not-allowed; 
+            justify-content: center; 
+            font-style: italic;
         }
-        .game-card-modal.more-card:hover { transform: none; background-color: #f5f5f5; }
+        
+        .game-card-modal.more-card:hover { 
+            transform: none; 
+            background-color: #f5f5f5; 
+        }
 
         .btn-info-modal {
-            display: inline-flex; justify-content: center; align-items: center;
-            width: 30px; height: 30px; border-radius: 50%;
-            background-color: #e3f2fd; color: #1976d2; border: 2px solid #1976d2;
-            font-size: 1rem; font-weight: bold; cursor: pointer;
-            margin-left: 10px; transition: 0.2s;
+            display: inline-flex; 
+            justify-content: center; 
+            align-items: center;
+            width: 30px; 
+            height: 30px; 
+            border-radius: 50%;
+            background-color: #e3f2fd; 
+            color: #1976d2; 
+            border: 2px solid #1976d2;
+            font-size: 1rem; 
+            font-weight: bold; 
+            cursor: pointer;
+            margin-left: 10px; 
+            transition: 0.2s;
         }
-        .btn-info-modal:hover { background-color: #1976d2; color: white; }
+        
+        .btn-info-modal:hover { 
+            background-color: #1976d2; 
+            color: white; 
+        }
 
         /* --- MODAL CP/TP & CARA MENGGUNAKAN --- */
-        .modal-long-content { border: 4px solid #1b5e20; box-shadow: 8px 8px 0px #81c784; max-width: 750px; text-align: left; padding: 30px; }
-        .modal-long-content .modal-title { text-align: center; border-bottom: 2px dashed #81c784; padding-bottom: 10px; margin-bottom: 20px;}
-        .scroll-area { max-height: 60vh; overflow-y: auto; padding-right: 10px; font-size: 1.1rem; line-height: 1.6; color: #333; }
-        .scroll-area::-webkit-scrollbar { width: 8px; }
-        .scroll-area::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
-        .scroll-area::-webkit-scrollbar-thumb { background: #81c784; border-radius: 10px; }
-        .scroll-area::-webkit-scrollbar-thumb:hover { background: #4caf50; }
-        .section-title { font-family: 'Permanent Marker', cursive; color: #2e7d32; font-size: 1.4rem; margin-top: 15px; margin-bottom: 10px; }
-        .section-text { margin-bottom: 15px; text-align: justify; }
-        .custom-list { list-style-type: none; padding-left: 0; }
-        .custom-list li { margin-bottom: 10px; padding-left: 20px; position: relative; }
-        .custom-list li::before { content: "🧬"; position: absolute; left: 0; font-size: 0.9rem; top: 2px; }
+        .modal-long-content { 
+            border: 4px solid #1b5e20; 
+            box-shadow: 8px 8px 0px #81c784; 
+            max-width: 750px; 
+            text-align: left; 
+            padding: 30px; 
+        }
+        
+        .modal-long-content .modal-title { 
+            text-align: center; 
+            border-bottom: 2px dashed #81c784; 
+            padding-bottom: 10px; 
+            margin-bottom: 20px;
+        }
+        
+        .scroll-area { 
+            max-height: 60vh; 
+            overflow-y: auto; 
+            padding-right: 10px; 
+            font-size: 1.1rem; 
+            line-height: 1.6; 
+            color: #333; 
+        }
+        
+        .scroll-area::-webkit-scrollbar { 
+            width: 8px; 
+        }
+        
+        .scroll-area::-webkit-scrollbar-track { 
+            background: #f1f1f1; 
+            border-radius: 10px; 
+        }
+        
+        .scroll-area::-webkit-scrollbar-thumb { 
+            background: #81c784; 
+            border-radius: 10px; 
+        }
+        
+        .scroll-area::-webkit-scrollbar-thumb:hover { 
+            background: #4caf50; 
+        }
+        
+        .section-title { 
+            font-family: 'Permanent Marker', cursive; 
+            color: #2e7d32; 
+            font-size: 1.4rem; 
+            margin-top: 15px; 
+            margin-bottom: 10px; 
+        }
+        
+        .section-text { 
+            margin-bottom: 15px; 
+            text-align: justify; 
+        }
+        
+        .custom-list { 
+            list-style-type: none; 
+            padding-left: 0; 
+        }
+        
+        .custom-list li { 
+            margin-bottom: 10px; 
+            padding-left: 20px; 
+            position: relative; 
+        }
+        
+        .custom-list li::before { 
+            content: "🧬"; 
+            position: absolute; 
+            left: 0; 
+            font-size: 0.9rem; 
+            top: 2px; 
+        }
 
         /* --- MODAL KREATOR --- */
         .creator-list {
-            list-style-type: none; padding: 0; margin-bottom: 20px;
-            text-align: center; background-color: #f5f5f5; border-radius: 10px;
-            padding: 15px; border: 2px solid #ccc;
+            list-style-type: none; 
+            padding: 0; 
+            margin-bottom: 20px;
+            text-align: center; 
+            background-color: #f5f5f5; 
+            border-radius: 10px;
+            padding: 15px; 
+            border: 2px solid #ccc;
         }
+        
         .creator-list li {
-            font-size: 1.1rem; padding: 8px 10px;
-            border-bottom: 1px dashed #ccc; color: #333; font-weight: bold;
+            font-size: 1.1rem; 
+            padding: 8px 10px;
+            border-bottom: 1px dashed #ccc; 
+            color: #333; 
+            font-weight: bold;
         }
-        .creator-list li:last-child { border-bottom: none; }
+        
+        .creator-list li:last-child { 
+            border-bottom: none; 
+        }
     </style>
 </head>
 <body>
     <div class="bio-background">
-        <div class="floating-element el-1">A</div><div class="floating-element el-2">T</div>
-        <div class="floating-element el-3">C</div><div class="floating-element el-4">G</div>
+        <div class="floating-element el-1">A</div>
+        <div class="floating-element el-2">T</div>
+        <div class="floating-element el-3">C</div>
+        <div class="floating-element el-4">G</div>
     </div>
 
     <audio id="bg-music" loop><source src="lagu.mp3" type="audio/mpeg"></audio>
@@ -205,7 +658,9 @@
     <div class="page-section active" id="page-main">
         <div class="container-main">
             <div class="title-wrapper">
-                <div class="dna-icon">🧬</div><h1 class="title">MARI BELAJAR</h1><div class="dna-icon">🧬</div>
+                <div class="dna-icon">🧬</div>
+                <h1 class="title">MARI BELAJAR</h1>
+                <div class="dna-icon">🧬</div>
             </div>
             <p class="subtitle">FASE F - GENETIKA</p>
             <div class="menu-box">
@@ -286,22 +741,40 @@
         </div>
     </div>
 
-    <!-- ================= MODAL CARA BERMAIN TARIK TAMBANG ================= -->
+    <!-- ================= MODAL CARA BERMAIN TARIK TAMBANG (REVISI STREAK 8) ================= -->
     <div class="modal-overlay" id="modal-cara-tt">
         <div class="modal-content modal-long-content" style="border-color:#d32f2f; box-shadow: 8px 8px 0px #ef5350;">
             <span class="close-btn" onclick="closeModal('modal-cara-tt')">&times;</span>
-            <h2 class="modal-title" style="color:#d32f2f; border-bottom-color: #ffcdd2;">Cara Bermain: Tarik Tambang</h2>
+            <h2 class="modal-title" style="color:#d32f2f; border-bottom-color: #ffcdd2;">Cara Bermain: Tarik Tambang Genetika</h2>
             <div class="scroll-area">
-                <div class="section-text">Tarik Tambang adalah kuis adu cepat di mana dua tim berkompetisi untuk menarik tali DNA ke arah mereka.</div>
-                <div class="section-title" style="color:#d32f2f;">Aturan Main:</div>
-                <ul class="custom-list">
-                    <li>Sebelum mulai, masukkan <b>Nama Tim</b> dan atur <b>durasi waktu</b> permainan.</li>
-                    <li>Setiap tim akan mendapat soal kuis yang berbeda (diacak).</li>
-                    <li>Jawab soal dengan benar untuk menarik tali dan menambah <b>streak</b> (poin berturut-turut).</li>
-                    <li>Jika menjawab salah, tali akan ditarik oleh lawan.</li>
-                    <li><b>Menang Cepat:</b> Tim yang mencapai <b>4 jawaban benar berturut-turut</b> langsung menang.</li>
-                    <li>Jika waktu habis atau soal habis, tim dengan jawaban benar terbanyak menjadi pemenang.</li>
+                <div class="section-title" style="color:#d32f2f;">1. Persiapan Awal</div>
+                <ul class="custom-list" style="margin-bottom: 15px;">
+                    <li><b>Pembagian Tim:</b> Peserta dibagi menjadi 2 kelompok besar (Tim Merah dan Tim Biru).</li>
+                    <li><b>Posisi:</b> Setiap kelompok berbaris memanjang di sisi kanan atau kiri layar.</li>
+                    <li><b>Media:</b> Permainan dapat dimainkan di Smart TV atau Laptop (menyesuaikan kondisi di kelas).</li>
+                    <li><b>Pengaturan:</b> Guru memasukkan nama tim, mengatur durasi waktu permainan, dan memilih lagu latar untuk memeriahkan suasana.</li>
                 </ul>
+
+                <div class="section-title" style="color:#d32f2f;">2. Alur Permainan</div>
+                <ul class="custom-list" style="margin-bottom: 15px;">
+                    <li>Guru menekan tombol <b>MULAI</b> dan waktu akan berjalan mundur.</li>
+                    <li>Satu per satu, murid yang berada di <b>barisan paling depan</b> maju untuk menjawab soal yang muncul di sisi timnya.</li>
+                    <li>Setiap murid hanya memiliki <b>1 kali kesempatan</b> untuk menjawab soal (memilih salah satu dari 4 opsi jawaban).</li>
+                    <li><b>Aturan Maju-Mundur:</b> Baik jawabannya BENAR maupun SALAH, murid tersebut harus kembali ke barisan paling belakang, dan tugas menjawab berpindah ke murid yang berada di urutan kedua. Begitu seterusnya secara bergiliran.</li>
+                </ul>
+
+                <div class="section-title" style="color:#d32f2f;">3. Sistem Poin & Pemenang</div>
+                <ul class="custom-list" style="margin-bottom: 15px;">
+                    <li>Setiap jawaban yang <b>BENAR</b> akan menarik tali ke arah tim dan menambah skor poin.</li>
+                    <li>Setiap jawaban yang <b>SALAH</b> akan membuat tali tertarik ke arah tim lawan.</li>
+                    <li><b>Menang Kilat (Streak 8):</b> Apabila ada salah satu tim yang berhasil menjawab <b>8 soal secara berturut-turut tanpa pernah salah</b>, permainan akan <b>otomatis berhenti</b> dan tim tersebut langsung dinyatakan sebagai pemenang. <br><i>*Catatan: Hitungan streak harus dimulai dari 0. Jika tim sudah menjawab salah, hitungan streak akan di-reset dari awal.*</i></li>
+                    <li><b>Waktu Habis / Soal Habis:</b> Jika waktu bermain atau bank soal sudah habis sebelum ada yang mencapai 8 streak, maka pemenangnya ditentukan oleh <b>jumlah jawaban benar terbanyak</b>.</li>
+                </ul>
+
+                <div class="section-title" style="color:#d32f2f;">4. Kustomisasi Guru</div>
+                <div class="section-text" style="color:#333;">
+                    <b>Aturan sangat fleksibel dan dapat dikreasikan oleh guru.</b> Guru dapat memodifikasi aturan ini sesuai dengan kebutuhan kelas. Contohnya: mengubah durasi waktu, membebaskan murid untuk berdiskusi dengan kelompoknya sebelum menjawab, atau mengubah target streak kemenangan.
+                </div>
             </div>
         </div>
     </div>
