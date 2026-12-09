@@ -621,7 +621,6 @@
     <!-- AUDIO ELEMENTS -->
     <audio id="audio-lagu1" loop><source src="lagu1.mp3" type="audio/mpeg"></audio>
     <audio id="audio-lagu2" loop><source src="lagu2.mp3" type="audio/mpeg"></audio>
-    <!-- Lagu 3 tidak di-loop -->
     <audio id="audio-lagu3"><source src="lagu3.mp3" type="audio/mpeg"></audio>
 
     <script>
@@ -634,7 +633,6 @@
         const audio3 = document.getElementById('audio-lagu3'); 
         let timeoutLagu3;
 
-        // Event listener untuk loop lagu 1 & 2
         audio1.addEventListener('ended', function() { this.currentTime = 0; this.play(); });
         audio2.addEventListener('ended', function() { this.currentTime = 0; this.play(); });
 
@@ -682,7 +680,6 @@
             audio3.currentTime = 0;
             audio3.play().catch(e => console.log(e));
 
-            // Hentikan lagu 3 setelah 9 detik (9000 ms)
             clearTimeout(timeoutLagu3);
             timeoutLagu3 = setTimeout(() => {
                 audio3.pause();
@@ -825,7 +822,7 @@
             if (team === 'a') {
                 if (isCorrect) {
                     scoreA++; streakA++; ropePosition -= 8; 
-                    if (streakA >= 4) { declareWinner('a', 'Mencapai 4 Streak!'); return; }
+                    if (streakA >= 8) { declareWinner('a', 'Mencapai 8 Streak!'); return; }
                 } else {
                     wrongA++; streakA = 0; ropePosition += 8; 
                 }
@@ -834,7 +831,7 @@
             } else if (team === 'b') {
                 if (isCorrect) {
                     scoreB++; streakB++; ropePosition += 8; 
-                    if (streakB >= 4) { declareWinner('b', 'Mencapai 4 Streak!'); return; }
+                    if (streakB >= 8) { declareWinner('b', 'Mencapai 8 Streak!'); return; }
                 } else {
                     wrongB++; streakB = 0; ropePosition -= 8; 
                 }
@@ -887,8 +884,6 @@
             document.getElementById('stat-wrong-b').innerText = wrongB;
 
             document.getElementById('modal-winner').classList.add('active');
-
-            // Putar Lagu Kemenangan (hanya 9 detik)
             putarLaguKemenangan();
         }
 
