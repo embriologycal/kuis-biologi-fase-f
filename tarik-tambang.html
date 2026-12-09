@@ -131,7 +131,7 @@
             font-weight: bold; 
         }
         
-        .input-group input { 
+        .input-group input, .input-group select { 
             padding: 10px; 
             font-family: 'Patrick Hand', cursive; 
             font-size: 1.3rem; 
@@ -140,7 +140,7 @@
             outline: none; 
         }
         
-        .input-group input:focus { 
+        .input-group input:focus, .input-group select:focus { 
             border-color: #1b5e20; 
         }
 
@@ -524,6 +524,20 @@
                 </div>
             </div>
 
+            <!-- Pilihan Streak Kemenangan -->
+            <div class="input-group">
+                <label>Target Streak Kemenangan:</label>
+                <select id="input-streak">
+                    <option value="0">Tanpa Streak (Poin Terbanyak)</option>
+                    <option value="5">5 Streak</option>
+                    <option value="6">6 Streak</option>
+                    <option value="7">7 Streak</option>
+                    <option value="8">8 Streak</option>
+                    <option value="9">9 Streak</option>
+                    <option value="10">10 Streak</option>
+                </select>
+            </div>
+
             <!-- Pilihan Lagu -->
             <div class="input-group">
                 <label>Pilih Lagu Latar:</label>
@@ -709,6 +723,7 @@
         ];
 
         let daftarSoal = [];
+        let targetStreak = 0; // Variabel untuk menyimpan target streak
 
         function siapkanSoal() {
             daftarSoal = rawSoal.map(q => {
@@ -747,6 +762,9 @@
             
             let customTime = parseInt(document.getElementById('input-waktu').value);
             if (isNaN(customTime) || customTime < 10) customTime = 60;
+
+            // Ambil nilai target streak dari dropdown
+            targetStreak = parseInt(document.getElementById('input-streak').value);
 
             ropePosition = 0; scoreA = 0; scoreB = 0; wrongA = 0; wrongB = 0; streakA = 0; streakB = 0;
             updateRopeVisual();
@@ -822,7 +840,11 @@
             if (team === 'a') {
                 if (isCorrect) {
                     scoreA++; streakA++; ropePosition -= 8; 
-                    if (streakA >= 8) { declareWinner('a', 'Mencapai 8 Streak!'); return; }
+                    // Cek kemenangan streak (jika targetStreak bukan 0)
+                    if (targetStreak > 0 && streakA >= targetStreak) { 
+                        declareWinner('a', `Mencapai ${targetStreak} Streak!`); 
+                        return; 
+                    }
                 } else {
                     wrongA++; streakA = 0; ropePosition += 8; 
                 }
@@ -831,7 +853,11 @@
             } else if (team === 'b') {
                 if (isCorrect) {
                     scoreB++; streakB++; ropePosition += 8; 
-                    if (streakB >= 8) { declareWinner('b', 'Mencapai 8 Streak!'); return; }
+                    // Cek kemenangan streak (jika targetStreak bukan 0)
+                    if (targetStreak > 0 && streakB >= targetStreak) { 
+                        declareWinner('b', `Mencapai ${targetStreak} Streak!`); 
+                        return; 
+                    }
                 } else {
                     wrongB++; streakB = 0; ropePosition -= 8; 
                 }
