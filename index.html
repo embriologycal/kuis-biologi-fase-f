@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mari Belajar - Fase F</title>
-    <!-- Menggunakan Google Fonts: Poppins (teks) dan Fredoka (judul) -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
     
     <style>
@@ -16,7 +15,6 @@
         
         body {
             background-color: #eef7ee; 
-            /* Ganti font utama ke Poppins */
             font-family: 'Poppins', sans-serif;
             display: flex; 
             justify-content: center; 
@@ -140,7 +138,6 @@
         }
         
         .title { 
-            /* Ganti font judul ke Fredoka */
             font-family: 'Fredoka', sans-serif; 
             font-weight: 700;
             font-size: 3.5rem; 
@@ -252,7 +249,7 @@
             position: relative; 
             display: flex; 
             flex-direction: column; 
-            gap: 20px; 
+            gap: 25px; 
         }
         
         .pilih-box::before {
@@ -272,6 +269,55 @@
             white-space: nowrap;
         }
 
+        /* TOMBOL KISI-KISI (Paling Menonjol) */
+        .btn-kisi-utama {
+            display: flex; 
+            flex-direction: column;
+            align-items: center; 
+            justify-content: center; 
+            gap: 5px; 
+            width: 100%; 
+            padding: 25px 20px;
+            font-family: 'Fredoka', sans-serif; 
+            font-size: 1.5rem; 
+            font-weight: 700; 
+            background: linear-gradient(135deg, #ffca28, #ff8f00);
+            border: 4px solid #e65100; 
+            border-radius: 20px; 
+            cursor: pointer; 
+            text-decoration: none;
+            color: #fff; 
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            transition: all 0.2s ease;
+            box-shadow: 0px 8px 0px #bf360c;
+            margin-bottom: 10px;
+        }
+        
+        .btn-kisi-utama:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0px 11px 0px #bf360c; 
+        }
+        
+        .btn-kisi-utama:active { 
+            transform: translateY(4px); 
+            box-shadow: none; 
+        }
+
+        .btn-kisi-utama span { 
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem; 
+            font-weight: 600;
+            color: #fff8e1;
+        }
+
+        .game-section {
+            border-top: 3px dashed #ccc;
+            padding-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
         .game-row { 
             display: flex; 
             align-items: stretch; 
@@ -285,9 +331,9 @@
             justify-content: center; 
             gap: 20px; 
             flex: 1; 
-            padding: 25px;
+            padding: 20px;
             font-family: 'Fredoka', sans-serif; 
-            font-size: 1.8rem; 
+            font-size: 1.6rem; 
             font-weight: 700;
             background-color: #fff;
             border: 4px dashed #d32f2f; 
@@ -318,9 +364,9 @@
             justify-content: center; 
             gap: 15px; 
             width: 100%; 
-            padding: 20px;
+            padding: 15px;
             font-family: 'Poppins', sans-serif; 
-            font-size: 1.3rem; 
+            font-size: 1.2rem; 
             font-weight: 600; 
             background-color: #fff;
             border: 3px solid #6a1b9a; 
@@ -338,38 +384,6 @@
         }
         
         .btn-game-lain:active { 
-            transform: translateY(2px); 
-            box-shadow: none; 
-        }
-
-        /* Tombol Kisi-Kisi */
-        .btn-kisi {
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            gap: 10px; 
-            width: 100%; 
-            padding: 15px;
-            font-family: 'Poppins', sans-serif; 
-            font-size: 1.2rem; 
-            font-weight: 600; 
-            background-color: #fff8e1;
-            border: 3px solid #f57c00; 
-            border-radius: 15px; 
-            cursor: pointer; 
-            text-decoration: none;
-            color: #e65100; 
-            transition: all 0.2s ease;
-            margin-top: 5px;
-        }
-        
-        .btn-kisi:hover { 
-            background-color: #ffecb3; 
-            transform: scale(1.02); 
-            box-shadow: 0px 4px 0px #f57c00; 
-        }
-        
-        .btn-kisi:active { 
             transform: translateY(2px); 
             box-shadow: none; 
         }
@@ -607,23 +621,10 @@
             color: #333; 
         }
         
-        .scroll-area::-webkit-scrollbar { 
-            width: 8px; 
-        }
-        
-        .scroll-area::-webkit-scrollbar-track { 
-            background: #f1f1f1; 
-            border-radius: 10px; 
-        }
-        
-        .scroll-area::-webkit-scrollbar-thumb { 
-            background: #81c784; 
-            border-radius: 10px; 
-        }
-        
-        .scroll-area::-webkit-scrollbar-thumb:hover { 
-            background: #4caf50; 
-        }
+        .scroll-area::-webkit-scrollbar { width: 8px; }
+        .scroll-area::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
+        .scroll-area::-webkit-scrollbar-thumb { background: #81c784; border-radius: 10px; }
+        .scroll-area::-webkit-scrollbar-thumb:hover { background: #4caf50; }
         
         .section-title { 
             font-family: 'Fredoka', sans-serif; 
@@ -634,29 +635,11 @@
             margin-bottom: 10px; 
         }
         
-        .section-text { 
-            margin-bottom: 15px; 
-            text-align: justify; 
-        }
+        .section-text { margin-bottom: 15px; text-align: justify; }
         
-        .custom-list { 
-            list-style-type: none; 
-            padding-left: 0; 
-        }
-        
-        .custom-list li { 
-            margin-bottom: 10px; 
-            padding-left: 20px; 
-            position: relative; 
-        }
-        
-        .custom-list li::before { 
-            content: "🧬"; 
-            position: absolute; 
-            left: 0; 
-            font-size: 0.9rem; 
-            top: 2px; 
-        }
+        .custom-list { list-style-type: none; padding-left: 0; }
+        .custom-list li { margin-bottom: 10px; padding-left: 20px; position: relative; }
+        .custom-list li::before { content: "🧬"; position: absolute; left: 0; font-size: 0.9rem; top: 2px; }
 
         .custom-list-number {
             padding-left: 20px;
@@ -667,27 +650,17 @@
 
         /* --- MODAL KREATOR --- */
         .creator-list {
-            list-style-type: none; 
-            padding: 0; 
-            margin-bottom: 20px;
-            text-align: center; 
-            background-color: #f5f5f5; 
-            border-radius: 10px;
-            padding: 15px; 
-            border: 2px solid #ccc;
+            list-style-type: none; padding: 0; margin-bottom: 20px;
+            text-align: center; background-color: #f5f5f5; border-radius: 10px;
+            padding: 15px; border: 2px solid #ccc;
         }
         
         .creator-list li {
-            font-size: 1rem; 
-            padding: 8px 10px;
-            border-bottom: 1px dashed #ccc; 
-            color: #333; 
-            font-weight: 600;
+            font-size: 1rem; padding: 8px 10px;
+            border-bottom: 1px dashed #ccc; color: #333; font-weight: 600;
         }
         
-        .creator-list li:last-child { 
-            border-bottom: none; 
-        }
+        .creator-list li:last-child { border-bottom: none; }
     </style>
 </head>
 <body>
@@ -727,20 +700,25 @@
         <div class="container-pilih">
             <div class="pilih-box">
                 
-                <div class="game-row">
-                    <button class="btn-tarik" onclick="window.location.href='tarik-tambang.html'">
-                        <span>🪢</span> TARIK TAMBANG <span>🪢</span>
+                <!-- TOMBOL KISI-KISI (Paling Atas & Menonjol) -->
+                <button class="btn-kisi-utama" onclick="openModal('modal-kisi')">
+                    📚 KISI-KISI MATERI
+                    <span>(Baca dulu sebelum bermain!)</span>
+                </button>
+
+                <!-- Pilihan Game di Bawahnya -->
+                <div class="game-section">
+                    <div class="game-row">
+                        <button class="btn-tarik" onclick="window.location.href='tarik-tambang.html'">
+                            <span>🪢</span> TARIK TAMBANG <span>🪢</span>
+                        </button>
+                        <button class="btn-info tt-info" onclick="openModal('modal-cara-tt')">?</button>
+                    </div>
+
+                    <button class="btn-game-lain" onclick="openModal('modal-game-lain')">
+                        🎮 GAME LAINNYA
                     </button>
-                    <button class="btn-info tt-info" onclick="openModal('modal-cara-tt')">?</button>
                 </div>
-
-                <button class="btn-game-lain" onclick="openModal('modal-game-lain')">
-                    🎮 GAME LAINNYA
-                </button>
-
-                <button class="btn-kisi" onclick="openModal('modal-kisi')">
-                    📚 KISI-KISI MATERI (PERSIAPAN)
-                </button>
 
             </div>
             <button class="btn-back" onclick="switchPage('page-main')">⬅ Kembali ke Menu</button>
@@ -753,7 +731,7 @@
             <span class="close-btn" onclick="closeModal('modal-kisi')">&times;</span>
             <h2 class="modal-title" style="color:#e65100; border-bottom-color: #ffe0b2;">KISI-KISI MATERI</h2>
             <div class="scroll-area">
-                <div class="section-text" style="font-weight: bold; color: #d32f2f; margin-bottom: 20px;">
+                <div class="section-text" style="font-weight: bold; color: #d32f2f; margin-bottom: 20px; font-size: 1.1rem;">
                     Pelajari materi berikut sebelum memulai permainan:
                 </div>
 
@@ -812,7 +790,7 @@
                 <div class="section-text">Di halaman utama, kamu bisa mengakses informasi <b>Capaian Pembelajaran (CP)</b> dan <b>Tujuan Pembelajaran (TP)</b>, serta melihat panduan ini. Untuk mulai bermain, klik tombol <b>PILIH PERMAINAN</b>.</div>
                 
                 <div class="section-title">2. Memilih Permainan</div>
-                <div class="section-text">Saat ini, game utama yang tersedia adalah <b>Tarik Tambang</b>. Kamu bisa membaca aturan mainnya dengan mengklik tombol tanda tanya (<b>?</b>) di samping tombol game. Game lain sedang dalam tahap pengembangan dan bisa diakses melalui tombol <b>Game Lainnya</b>.</div>
+                <div class="section-text">Di halaman ini, kamu bisa membaca <b>Kisi-Kisi Materi</b> terlebih dahulu. Game utama yang tersedia adalah <b>Tarik Tambang</b>. Kamu bisa membaca aturan mainnya dengan mengklik tombol tanda tanya (<b>?</b>) di samping tombol game. Game lain bisa diakses melalui tombol <b>Game Lainnya</b>.</div>
                 
                 <div class="section-title">3. Kontrol Layar & Suara</div>
                 <div class="section-text">Di pojok kanan atas hampir setiap halaman, terdapat tombol pengaturan:
