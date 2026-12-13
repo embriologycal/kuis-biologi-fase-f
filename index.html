@@ -649,18 +649,57 @@
         }
 
         /* --- MODAL KREATOR --- */
+        .creator-box {
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 2px solid #e0e0e0;
+            text-align: left;
+        }
+
+        .creator-subtitle {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            color: #2e7d32;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            border-bottom: 2px dashed #81c784;
+            padding-bottom: 5px;
+        }
+
         .creator-list {
-            list-style-type: none; padding: 0; margin-bottom: 20px;
-            text-align: center; background-color: #f5f5f5; border-radius: 10px;
-            padding: 15px; border: 2px solid #ccc;
+            list-style-type: none; 
+            padding: 0; 
+            margin-bottom: 10px;
         }
         
         .creator-list li {
-            font-size: 1rem; padding: 8px 10px;
-            border-bottom: 1px dashed #ccc; color: #333; font-weight: 600;
+            font-size: 0.95rem; 
+            padding: 5px 0;
+            color: #333; 
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
         }
         
-        .creator-list li:last-child { border-bottom: none; }
+        .creator-list li span {
+            color: #666;
+            font-weight: 400;
+        }
+
+        .dosen-list {
+            list-style-type: decimal; 
+            padding-left: 20px; 
+            margin-bottom: 10px;
+        }
+        
+        .dosen-list li {
+            font-size: 0.95rem; 
+            padding: 5px 0;
+            color: #333; 
+            font-weight: 600;
+        }
     </style>
 </head>
 <body>
@@ -700,13 +739,11 @@
         <div class="container-pilih">
             <div class="pilih-box">
                 
-                <!-- TOMBOL KISI-KISI (Paling Atas & Menonjol) -->
                 <button class="btn-kisi-utama" onclick="openModal('modal-kisi')">
                     📚 KISI-KISI MATERI
                     <span>(Baca dulu sebelum bermain!)</span>
                 </button>
 
-                <!-- Pilihan Game di Bawahnya -->
                 <div class="game-section">
                     <div class="game-row">
                         <button class="btn-tarik" onclick="window.location.href='tarik-tambang.html'">
@@ -884,22 +921,36 @@
         </div>
     </div>
 
-    <!-- ================= MODAL KREATOR ================= -->
+    <!-- ================= MODAL KREATOR (UPDATE) ================= -->
     <div class="modal-overlay" id="creator-modal">
-        <div class="modal-content">
+        <div class="modal-content" style="max-width: 500px;">
             <span class="close-btn" onclick="closeModal('creator-modal')">&times;</span>
             <h2 class="modal-title">Tentang Kreator</h2>
-            <div class="modal-text" style="text-align:center;">
-                <p style="margin-bottom: 15px;">Website <b>Embriological</b> ini dikembangkan oleh:</p>
-                
+            
+            <div class="creator-box">
+                <div class="creator-subtitle">Disusun Oleh (Kelompok):</div>
                 <ul class="creator-list">
-                    <li>Nazwa</li>
-                    <li>Maria Rosa Klarista</li>
-                    <li>Salsabila Mayesha Putri</li>
-                    <li>Rahma Fitri Yanti</li>
-                    <li>Gustian Radja Pratama</li>
+                    <li>Nazwa <span>A1C425035</span></li>
+                    <li>Maria Rosa Klarista <span>A1C425023</span></li>
+                    <li>Salsabila Mayesha Putri <span>A1C425013</span></li>
+                    <li>Rahma Fitri Yanti <span>A1C425018</span></li>
+                    <li>Gustian Radja Pratama <span>A1C425038</span></li>
                 </ul>
             </div>
+
+            <div class="creator-box">
+                <div class="creator-subtitle">Dosen Pengampu:</div>
+                <ol class="dosen-list">
+                    <li>Dr. Desfaur Natalia S.Pd., M.Pd.</li>
+                    <li>Dr. Mia Aina S.Pd., M.Pd.</li>
+                    <li>Muhammad Yusuf M.Pd</li>
+                    <li>Husmayani Muny Putri S.Pd., M.Pd.</li>
+                </ol>
+            </div>
+
+            <p style="font-size: 0.85rem; color: #666; margin-top: 15px; text-align: center; line-height: 1.4;">
+                Website (Media Pembelajaran) ini disusun sebagai tugas mata kuliah <b>Inovasi Media Pembelajaran Biologi</b>.
+            </p>
         </div>
     </div>
 
