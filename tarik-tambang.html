@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tarik Tambang - Genetika</title>
-    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Permanent+Marker&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
     <style>
         * { 
             box-sizing: border-box; 
@@ -14,7 +14,7 @@
         
         body {
             background-color: #eef7ee; 
-            font-family: 'Patrick Hand', cursive;
+            font-family: 'Poppins', sans-serif;
             display: flex; 
             justify-content: center; 
             align-items: center;
@@ -34,7 +34,7 @@
             z-index: -1; 
             overflow: hidden; 
             opacity: 0.1;
-            font-family: 'Permanent Marker', cursive; 
+            font-family: 'Fredoka', sans-serif; 
             font-size: 3rem; 
             color: #2e7d32; 
             pointer-events: none;
@@ -127,14 +127,14 @@
         }
         
         .input-group label { 
-            font-size: 1.2rem; 
-            font-weight: bold; 
+            font-size: 1rem; 
+            font-weight: 600; 
         }
         
         .input-group input, .input-group select { 
             padding: 10px; 
-            font-family: 'Patrick Hand', cursive; 
-            font-size: 1.3rem; 
+            font-family: 'Poppins', sans-serif; 
+            font-size: 1rem; 
             border: 2px solid #81c784; 
             border-radius: 8px; 
             outline: none; 
@@ -153,13 +153,19 @@
         .time-input-wrapper input { 
             width: 120px; 
             text-align: center; 
-            font-size: 1.5rem; 
+            font-size: 1.2rem; 
             font-weight: bold; 
         }
         
         .time-input-wrapper span { 
-            font-size: 1.2rem; 
-            font-weight: bold; 
+            font-size: 1rem; 
+            font-weight: 600; 
+        }
+
+        .hint-text {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 2px;
         }
 
         /* Pilihan Lagu */
@@ -172,8 +178,9 @@
         
         .music-btn { 
             padding: 8px 15px; 
-            font-family: 'Patrick Hand', cursive; 
-            font-size: 1.1rem; 
+            font-family: 'Poppins', sans-serif; 
+            font-size: 0.9rem; 
+            font-weight: 600;
             background-color: #fff; 
             border: 2px solid #81c784; 
             border-radius: 8px; 
@@ -190,9 +197,9 @@
         .btn-start {
             background-color: #f57c00; 
             color: white; 
-            font-family: 'Patrick Hand', cursive; 
-            font-size: 1.8rem; 
-            font-weight: bold;
+            font-family: 'Fredoka', sans-serif; 
+            font-size: 1.5rem; 
+            font-weight: 700;
             padding: 15px; 
             border: none; 
             border-radius: 10px; 
@@ -231,8 +238,9 @@
             top: 0; 
             left: 50%; 
             transform: translateX(-50%);
-            font-family: 'Permanent Marker', cursive; 
-            font-size: 3rem; 
+            font-family: 'Fredoka', sans-serif; 
+            font-weight: 700;
+            font-size: 2.5rem; 
             color: #d32f2f;
             background-color: rgba(255, 255, 255, 0.95); 
             padding: 5px 30px; 
@@ -319,8 +327,8 @@
         .team-b-wrapper { right: 0; padding-left: 25%; } 
         
         .team-name-badge {
-            font-size: 1.1rem; 
-            font-weight: bold; 
+            font-size: 1rem; 
+            font-weight: 700; 
             padding: 4px 15px; 
             border-radius: 10px;
             color: white; 
@@ -370,8 +378,8 @@
             border: 3px solid #333; 
             border-radius: 15px;
             padding: 15px; 
-            font-size: 1.3rem; 
-            font-weight: bold; 
+            font-size: 1.1rem; 
+            font-weight: 600; 
             text-align: center;
             box-shadow: 0 4px 0 #999; 
             min-height: 90px; 
@@ -386,9 +394,9 @@
 
         .answer-btn {
             padding: 12px 15px; 
-            font-family: 'Patrick Hand', cursive; 
-            font-size: 1.2rem; 
-            font-weight: bold;
+            font-family: 'Poppins', sans-serif; 
+            font-size: 1rem; 
+            font-weight: 600;
             background-color: #fff; 
             border: 3px solid #333; 
             border-radius: 10px; 
@@ -421,9 +429,9 @@
             align-self: center; 
             margin-top: 5px; 
             padding: 5px 15px;
-            font-family: 'Patrick Hand', cursive; 
-            font-size: 1rem; 
-            font-weight: bold;
+            font-family: 'Poppins', sans-serif; 
+            font-size: 0.9rem; 
+            font-weight: 600;
             color: #666; 
             background: none; 
             border: none; 
@@ -470,7 +478,7 @@
         }
         
         .modal-overlay.active .modal-content { transform: translateY(0); }
-        .modal-title { font-size: 2rem; color: #1b5e20; margin-bottom: 15px; border-bottom: 2px dashed #81c784; padding-bottom: 10px; }
+        .modal-title { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.8rem; color: #1b5e20; margin-bottom: 15px; border-bottom: 2px dashed #81c784; padding-bottom: 10px; }
         .winner-animation { font-size: 5rem; margin-bottom: 10px; animation: bounce 1s infinite alternate; }
         
         @keyframes bounce { 
@@ -478,12 +486,12 @@
             100% { transform: translateY(-20px); } 
         }
         
-        .winner-name { font-size: 2.5rem; font-weight: bold; color: #f57c00; margin-bottom: 20px; font-family: 'Permanent Marker', cursive; }
+        .winner-name { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 2.5rem; color: #f57c00; margin-bottom: 20px; }
         
         .stats-container { display: flex; justify-content: space-between; gap: 15px; margin-bottom: 20px; }
         .team-stat-box { flex: 1; background-color: #f5f5f5; border-radius: 10px; padding: 15px; border: 2px solid #ccc; }
-        .team-stat-title { font-size: 1.2rem; font-weight: bold; margin-bottom: 10px; color: #333; }
-        .stat-row { display: flex; justify-content: space-between; font-size: 1.1rem; margin-bottom: 5px; }
+        .team-stat-title { font-size: 1rem; font-weight: 700; margin-bottom: 10px; color: #333; }
+        .stat-row { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 5px; }
         .val-correct { color: #4caf50; font-weight: bold; }
         .val-wrong { color: #f44336; font-weight: bold; }
     </style>
@@ -504,7 +512,7 @@
     <!-- ================= HALAMAN 1: SETUP ================= -->
     <div class="page-section active" id="page-tt-setup">
         <div class="setup-box">
-            <h1 class="title" style="font-size: 2rem; text-align: center; color:#1b5e20; font-family:'Permanent Marker';">PENGATURAN PERTANDINGAN</h1>
+            <h1 class="title" style="font-family: 'Fredoka'; font-weight: 700; font-size: 1.8rem; text-align: center; color:#1b5e20;">PENGATURAN PERTANDINGAN</h1>
             
             <div class="input-group">
                 <label>Nama Tim Kiri (Merah):</label>
@@ -516,12 +524,14 @@
                 <input type="text" id="input-team-b" value="Tim RNA">
             </div>
 
+            <!-- Waktu dengan Keterangan -->
             <div class="input-group">
                 <label>Atur Waktu Bermain:</label>
                 <div class="time-input-wrapper">
                     <input type="number" id="input-waktu" value="60" min="10" max="999">
                     <span>Detik</span>
                 </div>
+                <div class="hint-text">*(Waktu untuk menjawab 15 soal)*</div>
             </div>
 
             <!-- Pilihan Streak Kemenangan -->
@@ -723,7 +733,7 @@
         ];
 
         let daftarSoal = [];
-        let targetStreak = 0; // Variabel untuk menyimpan target streak
+        let targetStreak = 0; 
 
         function siapkanSoal() {
             daftarSoal = rawSoal.map(q => {
@@ -763,7 +773,6 @@
             let customTime = parseInt(document.getElementById('input-waktu').value);
             if (isNaN(customTime) || customTime < 10) customTime = 60;
 
-            // Ambil nilai target streak dari dropdown
             targetStreak = parseInt(document.getElementById('input-streak').value);
 
             ropePosition = 0; scoreA = 0; scoreB = 0; wrongA = 0; wrongB = 0; streakA = 0; streakB = 0;
@@ -840,7 +849,6 @@
             if (team === 'a') {
                 if (isCorrect) {
                     scoreA++; streakA++; ropePosition -= 8; 
-                    // Cek kemenangan streak (jika targetStreak bukan 0)
                     if (targetStreak > 0 && streakA >= targetStreak) { 
                         declareWinner('a', `Mencapai ${targetStreak} Streak!`); 
                         return; 
@@ -853,7 +861,6 @@
             } else if (team === 'b') {
                 if (isCorrect) {
                     scoreB++; streakB++; ropePosition += 8; 
-                    // Cek kemenangan streak (jika targetStreak bukan 0)
                     if (targetStreak > 0 && streakB >= targetStreak) { 
                         declareWinner('b', `Mencapai ${targetStreak} Streak!`); 
                         return; 
